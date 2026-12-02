@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   FaSearch,
   FaAngleRight,
@@ -10,18 +11,19 @@ import {
   FaHome,
   FaTerminal,
   FaLaptopCode,
-  FaExternalLinkAlt,
   FaYoutube,
   FaGamepad,
   FaCompass,
   FaCode,
   FaLayerGroup,
   FaExchangeAlt,
+  FaGlobe,
+  FaChurch,
 } from "react-icons/fa";
 import { GiSkills } from "react-icons/gi";
 import { MdContacts } from "react-icons/md";
 import { IoMdMail, IoMdCheckmark } from "react-icons/io";
-import { themes } from "./ThemeCustomizer";
+import { themes, applyThemeToDocument } from "./ThemeCustomizer";
 
 const CommandPalette = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,6 +33,54 @@ const CommandPalette = () => {
   const [copied, setCopied] = useState(false);
   const inputRef = useRef(null);
   const itemsListRef = useRef(null);
+  const itemRefs = useRef([]);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  // Helper function to switch view (if needed) and smooth scroll to section
+  const scrollToSection = (id, requiredView = null) => {
+    setIsOpen(false);
+
+    if (requiredView) {
+      const currentView =
+        localStorage.getItem("portfolioViewState") || "profession";
+      if (currentView !== requiredView) {
+        localStorage.setItem("portfolioViewState", requiredView);
+        window.dispatchEvent(
+          new CustomEvent("portfolio-view-change", { detail: requiredView }),
+        );
+      }
+    }
+
+    if (pathname !== "/") {
+      router.push(`/#${id}`);
+      return;
+    }
+
+    const attemptScroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        const navOffset = document.getElementById("portfolio-toggle-container")
+          ? 124
+          : 76;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - navOffset;
+        window.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: "smooth",
+        });
+        return true;
+      }
+      return false;
+    };
+
+    if (!attemptScroll()) {
+      setTimeout(attemptScroll, 80);
+    } else if (requiredView) {
+      // Wait for view mount if view just switched
+      setTimeout(attemptScroll, 80);
+    }
+  };
 
   // Comprehensive Search Items Dataset
   const commandItems = [
@@ -41,7 +91,7 @@ const CommandPalette = () => {
       category: "Navigation",
       keywords: ["bio", "intro", "summary", "profile", "about", "home"],
       icon: <FaHome className="text-crimson" />,
-      action: () => scrollToSection("quick-bio"),
+      action: () => scrollToSection("quick-bio", "profession"),
     },
     {
       id: "nav-projects",
@@ -49,15 +99,22 @@ const CommandPalette = () => {
       category: "Navigation",
       keywords: ["projects", "work", "portfolio", "case studies", "apps"],
       icon: <FaRegFolder className="text-crimson" />,
-      action: () => scrollToSection("projects"),
+      action: () => scrollToSection("projects", "profession"),
     },
     {
       id: "nav-devdossier",
       title: "Jump to DevDossier Studio",
       category: "Navigation",
-      keywords: ["devdossier", "agency", "studio", "business", "services", "freelance"],
+      keywords: [
+        "devdossier",
+        "agency",
+        "studio",
+        "business",
+        "services",
+        "freelance",
+      ],
       icon: <FaLaptopCode className="text-crimson" />,
-      action: () => scrollToSection("devdossier"),
+      action: () => scrollToSection("devdossier", "profession"),
     },
     {
       id: "nav-experience",
@@ -65,15 +122,23 @@ const CommandPalette = () => {
       category: "Navigation",
       keywords: ["experience", "career", "history", "jobs", "timeline", "resume"],
       icon: <FaRegIdCard className="text-crimson" />,
-      action: () => scrollToSection("experience"),
+      action: () => scrollToSection("experience", "profession"),
     },
     {
       id: "nav-skills",
       title: "Jump to Skills & Tech Stack",
       category: "Navigation",
-      keywords: ["skills", "tech stack", "languages", "tools", "react", "next.js", "python"],
+      keywords: [
+        "skills",
+        "tech stack",
+        "languages",
+        "tools",
+        "react",
+        "next.js",
+        "python",
+      ],
       icon: <GiSkills className="text-crimson" />,
-      action: () => scrollToSection("skills"),
+      action: () => scrollToSection("skills", "profession"),
     },
     {
       id: "nav-about",
@@ -81,7 +146,7 @@ const CommandPalette = () => {
       category: "Navigation",
       keywords: ["about", "education", "degree", "background", "ai student"],
       icon: <FaSearch className="text-crimson" />,
-      action: () => scrollToSection("about"),
+      action: () => scrollToSection("about", "profession"),
     },
     {
       id: "nav-contact",
@@ -98,11 +163,20 @@ const CommandPalette = () => {
       title: "Dev Dossier Business Website",
       category: "Projects",
       description: "Next.js 15, React, Tailwind CSS, GSAP, Vercel",
-      keywords: ["dev dossier", "next.js", "react", "tailwind", "gsap", "ssr", "seo", "agency"],
+      keywords: [
+        "dev dossier",
+        "next.js",
+        "react",
+        "tailwind",
+        "gsap",
+        "ssr",
+        "seo",
+        "agency",
+      ],
       icon: <FaLayerGroup className="text-crimson" />,
       action: () => {
-        scrollToSection("projects");
-        window.open("https://devdossier.in/", "_blank");
+        scrollToSection("projects", "profession");
+        window.open("https://devdossier.in/", "_blank", "noopener,noreferrer");
       },
     },
     {
@@ -110,20 +184,38 @@ const CommandPalette = () => {
       title: "Personal Developer Portfolio",
       category: "Projects",
       description: "Next.js, React, Dual Mode, Terminal Console, GSAP",
-      keywords: ["portfolio", "shalimar", "next.js", "react", "terminal", "dual mode"],
+      keywords: [
+        "portfolio",
+        "shalimar",
+        "next.js",
+        "react",
+        "terminal",
+        "dual mode",
+      ],
       icon: <FaLayerGroup className="text-crimson" />,
-      action: () => scrollToSection("projects"),
+      action: () => scrollToSection("projects", "profession"),
     },
     {
       id: "project-3",
       title: "24/7 Delivery Experts Logistics",
       category: "Projects",
       description: "WordPress, Elementor Pro, PHP, SEO, Fleet Management",
-      keywords: ["24/7", "delivery", "logistics", "wordpress", "elementor", "php"],
+      keywords: [
+        "24/7",
+        "delivery",
+        "logistics",
+        "wordpress",
+        "elementor",
+        "php",
+      ],
       icon: <FaLayerGroup className="text-crimson" />,
       action: () => {
-        scrollToSection("projects");
-        window.open("https://247deliveryexperts.com", "_blank");
+        scrollToSection("projects", "profession");
+        window.open(
+          "https://247deliveryexperts.com",
+          "_blank",
+          "noopener,noreferrer",
+        );
       },
     },
     {
@@ -134,8 +226,8 @@ const CommandPalette = () => {
       keywords: ["the lamen", "news", "media", "wordpress", "seo", "publishing"],
       icon: <FaLayerGroup className="text-crimson" />,
       action: () => {
-        scrollToSection("projects");
-        window.open("https://thelamen.com/", "_blank");
+        scrollToSection("projects", "profession");
+        window.open("https://thelamen.com/", "_blank", "noopener,noreferrer");
       },
     },
     {
@@ -143,9 +235,17 @@ const CommandPalette = () => {
       title: "VibeSync Social Networking Site",
       category: "Projects",
       description: "PHP 8, MySQL, JavaScript, Activity Feed, Authentication",
-      keywords: ["vibesync", "social", "network", "php", "mysql", "javascript", "crud"],
+      keywords: [
+        "vibesync",
+        "social",
+        "network",
+        "php",
+        "mysql",
+        "javascript",
+        "crud",
+      ],
       icon: <FaLayerGroup className="text-crimson" />,
-      action: () => scrollToSection("projects"),
+      action: () => scrollToSection("projects", "profession"),
     },
     {
       id: "project-6",
@@ -154,7 +254,7 @@ const CommandPalette = () => {
       description: "Next.js, React, Tailwind, TypeScript, OpenAI API",
       keywords: ["devflow", "ai", "automation", "saas", "typescript", "openai"],
       icon: <FaLayerGroup className="text-crimson" />,
-      action: () => scrollToSection("projects"),
+      action: () => scrollToSection("projects", "profession"),
     },
 
     // --- SKILLS & TECHNOLOGIES ---
@@ -163,18 +263,32 @@ const CommandPalette = () => {
       title: "Next.js 15 & React 19 Framework",
       category: "Skills",
       description: "App Router, SSR, SSG, Server Actions, Dynamic Routing",
-      keywords: ["next.js", "nextjs", "react", "react 19", "frontend", "framework"],
+      keywords: [
+        "next.js",
+        "nextjs",
+        "react",
+        "react 19",
+        "frontend",
+        "framework",
+      ],
       icon: <FaCode className="text-crimson" />,
-      action: () => scrollToSection("skills"),
+      action: () => scrollToSection("skills", "profession"),
     },
     {
       id: "skill-tailwind",
       title: "Tailwind CSS & Modern Styling",
       category: "Skills",
       description: "Utility-First Styling, Responsive Layouts, Dark Themes",
-      keywords: ["tailwind", "css", "styling", "design system", "flexbox", "grid"],
+      keywords: [
+        "tailwind",
+        "css",
+        "styling",
+        "design system",
+        "flexbox",
+        "grid",
+      ],
       icon: <FaCode className="text-crimson" />,
-      action: () => scrollToSection("skills"),
+      action: () => scrollToSection("skills", "profession"),
     },
     {
       id: "skill-gsap",
@@ -183,7 +297,7 @@ const CommandPalette = () => {
       description: "ScrollTrigger, Timeline Animations, Micro-Interactions",
       keywords: ["gsap", "animation", "scrolltrigger", "motion", "transitions"],
       icon: <FaCode className="text-crimson" />,
-      action: () => scrollToSection("skills"),
+      action: () => scrollToSection("skills", "profession"),
     },
     {
       id: "skill-python",
@@ -192,7 +306,7 @@ const CommandPalette = () => {
       description: "AI Algorithms, Data Structures, Automation Scripts",
       keywords: ["python", "ai", "machine learning", "ml", "data", "scripts"],
       icon: <FaCode className="text-crimson" />,
-      action: () => scrollToSection("skills"),
+      action: () => scrollToSection("skills", "profession"),
     },
     {
       id: "skill-php-mysql",
@@ -201,7 +315,7 @@ const CommandPalette = () => {
       description: "Backend APIs, Database Queries, Authentication & Sessions",
       keywords: ["php", "mysql", "sql", "backend", "database", "crud"],
       icon: <FaCode className="text-crimson" />,
-      action: () => scrollToSection("skills"),
+      action: () => scrollToSection("skills", "profession"),
     },
     {
       id: "skill-wordpress",
@@ -210,7 +324,7 @@ const CommandPalette = () => {
       description: "Custom Themes, Plugins, Speed Optimization, E-commerce",
       keywords: ["wordpress", "elementor", "cms", "blog", "seo"],
       icon: <FaCode className="text-crimson" />,
-      action: () => scrollToSection("skills"),
+      action: () => scrollToSection("skills", "profession"),
     },
     {
       id: "skill-git-docker",
@@ -219,51 +333,61 @@ const CommandPalette = () => {
       description: "Version Control, Containerization, Deployment Pipelines",
       keywords: ["git", "github", "docker", "devops", "ci/cd", "deployment"],
       icon: <FaCode className="text-crimson" />,
-      action: () => scrollToSection("skills"),
+      action: () => scrollToSection("skills", "profession"),
     },
 
     // --- PASSION & HOBBIES ---
+    {
+      id: "passion-overview",
+      title: "Creative Sandbox Overview",
+      category: "Passion",
+      description: "Balance, Visual Storytelling & Side Quests",
+      keywords: ["passion", "creative", "sandbox", "overview", "story"],
+      icon: <FaGlobe className="text-crimson" />,
+      action: () => scrollToSection("creative-overview", "passion"),
+    },
     {
       id: "passion-youtube",
       title: "YouTube Channel & Developer Content",
       category: "Passion",
       description: "Tech Tutorials, Coding Vlogs, Developer Lifestyle",
-      keywords: ["youtube", "video", "content", "channel", "tutorials", "vlog"],
+      keywords: [
+        "youtube",
+        "video",
+        "content",
+        "channel",
+        "tutorials",
+        "vlog",
+      ],
       icon: <FaYoutube className="text-crimson" />,
-      action: () => {
-        window.dispatchEvent(
-          new CustomEvent("portfolio-view-change", { detail: "passion" })
-        );
-        scrollToSection("creative-videos");
-      },
+      action: () => scrollToSection("creative-videos", "passion"),
     },
     {
       id: "passion-gaming",
       title: "Gaming & Live Streams",
       category: "Passion",
-      description: "PC Gaming, Setup Showcase, Esports & Entertainment",
+      description: "PC Gaming, Tabletop Board Games & Strategy",
       keywords: ["gaming", "games", "stream", "twitch", "esports", "setup"],
       icon: <FaGamepad className="text-crimson" />,
-      action: () => {
-        window.dispatchEvent(
-          new CustomEvent("portfolio-view-change", { detail: "passion" })
-        );
-        scrollToSection("creative-gaming");
-      },
+      action: () => scrollToSection("creative-gaming", "passion"),
     },
     {
       id: "passion-travel",
-      title: "Travel & Personal Hobbies",
+      title: "Travel & Cinematic Landscapes",
       category: "Passion",
-      description: "Photography, Exploration, Fitness & Creative Projects",
+      description: "Photography, Exploration, Hiking & Creative Diaries",
       keywords: ["travel", "hobbies", "photography", "explore", "lifestyle"],
       icon: <FaCompass className="text-crimson" />,
-      action: () => {
-        window.dispatchEvent(
-          new CustomEvent("portfolio-view-change", { detail: "passion" })
-        );
-        scrollToSection("creative-hobbies");
-      },
+      action: () => scrollToSection("creative-hobbies", "passion"),
+    },
+    {
+      id: "passion-church",
+      title: "Church Media Ministry & Production",
+      category: "Passion",
+      description: "Camera Operations, Lyrics Presentation & Console",
+      keywords: ["church", "media", "ministry", "camera", "production"],
+      icon: <FaChurch className="text-crimson" />,
+      action: () => scrollToSection("church-media", "passion"),
     },
 
     // --- ACTIONS ---
@@ -272,15 +396,27 @@ const CommandPalette = () => {
       title: "Switch Mode (Profession / Passion)",
       category: "Actions",
       description: "Toggle between Developer Persona & Creative Persona",
-      keywords: ["switch", "mode", "toggle", "profession", "passion", "persona"],
+      keywords: [
+        "switch",
+        "mode",
+        "toggle",
+        "profession",
+        "passion",
+        "persona",
+      ],
       icon: <FaExchangeAlt className="text-crimson" />,
       action: () => {
-        const current = localStorage.getItem("portfolioViewState") || "profession";
+        const current =
+          localStorage.getItem("portfolioViewState") || "profession";
         const next = current === "profession" ? "passion" : "profession";
+        localStorage.setItem("portfolioViewState", next);
         window.dispatchEvent(
-          new CustomEvent("portfolio-view-change", { detail: next })
+          new CustomEvent("portfolio-view-change", { detail: next }),
         );
         setIsOpen(false);
+        if (pathname !== "/") {
+          router.push("/");
+        }
       },
     },
     {
@@ -289,8 +425,10 @@ const CommandPalette = () => {
       category: "Actions",
       keywords: ["email", "copy", "contact", "reach out", "mail"],
       icon: <IoMdMail className="text-crimson" />,
-      action: () => {
-        navigator.clipboard.writeText("contact@shalimarmehra.com");
+      action: async () => {
+        try {
+          await navigator.clipboard?.writeText("contact@shalimarmehra.com");
+        } catch (e) {}
         setCopied(true);
         setTimeout(() => {
           setCopied(false);
@@ -305,7 +443,7 @@ const CommandPalette = () => {
       keywords: ["resume", "cv", "download", "pdf", "bio"],
       icon: <FaFilePdf className="text-crimson" />,
       action: () => {
-        window.open("/resume-protected.pdf", "_blank");
+        window.open("/resume-protected.pdf", "_blank", "noopener,noreferrer");
         setIsOpen(false);
       },
     },
@@ -326,55 +464,21 @@ const CommandPalette = () => {
       id: `theme-${t.id}`,
       title: `Set Theme Accent: ${t.name}`,
       category: "Themes",
-      keywords: ["theme", "color", t.name.toLowerCase(), t.id, "accent", "style"],
+      keywords: [
+        "theme",
+        "color",
+        t.name.toLowerCase(),
+        t.id,
+        "accent",
+        "style",
+      ],
       icon: <FaPalette style={{ color: t.primary }} />,
       action: () => {
-        const root = document.documentElement;
-        root.style.setProperty("--accent-primary", t.primary);
-        root.style.setProperty("--accent-primary-rgb", t.primaryRgb);
-        root.style.setProperty("--accent-secondary", t.secondary);
-        root.style.setProperty("--accent-secondary-rgb", t.secondaryRgb);
-        root.style.setProperty("--accent-light", t.light);
-        root.style.setProperty("--accent-50", t.bg50);
-
-        const styleId = "custom-selection-style";
-        let styleEl = document.getElementById(styleId);
-        if (!styleEl) {
-          styleEl = document.createElement("style");
-          styleEl.id = styleId;
-          document.head.appendChild(styleEl);
-        }
-        styleEl.innerHTML = `
-          ::selection {
-            background-color: rgba(${t.primaryRgb}, 0.15) !important;
-          }
-        `;
-
-        try {
-          localStorage.setItem("portfolio-theme", t.id);
-        } catch (e) { }
-        window.dispatchEvent(
-          new CustomEvent("portfolio-theme-change", { detail: t })
-        );
+        applyThemeToDocument(t);
         setIsOpen(false);
       },
     })),
   ];
-
-  // Helper function to smooth scroll to section
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const navHeight = 72;
-      const elementPosition = el.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - navHeight;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
-    setIsOpen(false);
-  };
 
   // Filter items based on search query and active category
   const filteredItems = commandItems.filter((item) => {
@@ -402,7 +506,7 @@ const CommandPalette = () => {
   // Global Keyboard Shortcuts (Cmd+K / Ctrl+K & Escape)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setIsOpen((prev) => !prev);
       }
@@ -416,7 +520,7 @@ const CommandPalette = () => {
       if (e.key === "ArrowDown") {
         e.preventDefault();
         setSelectedIndex((prev) =>
-          filteredItems.length > 0 ? (prev + 1) % filteredItems.length : 0
+          filteredItems.length > 0 ? (prev + 1) % filteredItems.length : 0,
         );
       }
       if (e.key === "ArrowUp") {
@@ -424,7 +528,7 @@ const CommandPalette = () => {
         setSelectedIndex((prev) =>
           filteredItems.length > 0
             ? (prev - 1 + filteredItems.length) % filteredItems.length
-            : 0
+            : 0,
         );
       }
       if (e.key === "Enter") {
@@ -446,6 +550,7 @@ const CommandPalette = () => {
     };
 
     const handleCustomOpen = (e) => {
+      setActiveCategory("All");
       setIsOpen(true);
       if (e.detail && typeof e.detail === "string") {
         setSearch(e.detail);
@@ -468,10 +573,15 @@ const CommandPalette = () => {
     if (isOpen) {
       setSelectedIndex(0);
       document.body.style.overflow = "hidden";
-      setTimeout(() => inputRef.current?.focus(), 40);
+      const focusTimer = setTimeout(() => inputRef.current?.focus(), 40);
+      return () => {
+        clearTimeout(focusTimer);
+        document.body.style.overflow = "";
+      };
     } else {
       document.body.style.overflow = "";
       setSearch("");
+      setActiveCategory("All");
     }
   }, [isOpen]);
 
@@ -480,9 +590,26 @@ const CommandPalette = () => {
     setSelectedIndex(0);
   }, [search, activeCategory]);
 
+  // Scroll highlighted keyboard option into view
+  useEffect(() => {
+    if (isOpen && itemRefs.current[selectedIndex]) {
+      itemRefs.current[selectedIndex].scrollIntoView({
+        block: "nearest",
+      });
+    }
+  }, [selectedIndex, isOpen]);
+
   if (!isOpen) return null;
 
-  const categories = ["All", "Navigation", "Projects", "Skills", "Actions", "Themes"];
+  const categories = [
+    "All",
+    "Navigation",
+    "Projects",
+    "Skills",
+    "Passion",
+    "Actions",
+    "Themes",
+  ];
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-4 font-sans select-none">
@@ -524,10 +651,11 @@ const CommandPalette = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3 py-1 rounded-full text-[11px] font-medium tracking-tight whitespace-nowrap transition-all ${activeCategory === cat
-                ? "bg-crimson text-white shadow-xs font-semibold"
-                : "bg-white border border-warm-gray-200 text-gray-600 hover:text-ink hover:border-gray-300"
-                }`}
+              className={`px-3 py-1 rounded-full text-[11px] font-medium tracking-tight whitespace-nowrap transition-all ${
+                activeCategory === cat
+                  ? "bg-crimson text-white shadow-xs font-semibold"
+                  : "bg-white border border-warm-gray-200 text-gray-600 hover:text-ink hover:border-gray-300"
+              }`}
             >
               {cat}
             </button>
@@ -535,19 +663,26 @@ const CommandPalette = () => {
         </div>
 
         {/* COMMAND ITEMS LIST */}
-        <div ref={itemsListRef} className="overflow-y-auto p-2 flex-1 scrollbar-thin space-y-1">
+        <div
+          ref={itemsListRef}
+          className="overflow-y-auto p-2 flex-1 scrollbar-thin space-y-1"
+        >
           {filteredItems.length > 0 ? (
             filteredItems.map((item, idx) => {
               const isSelected = idx === selectedIndex;
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    itemRefs.current[idx] = el;
+                  }}
                   onClick={item.action}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all border text-left ${isSelected
-                    ? "bg-white border-crimson/40 shadow-sm text-ink pl-4 border-l-4 border-l-crimson"
-                    : "text-gray-600 hover:text-ink border-transparent bg-transparent"
-                    }`}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all border text-left ${
+                    isSelected
+                      ? "bg-white border-crimson/40 shadow-sm text-ink pl-4 border-l-4 border-l-crimson"
+                      : "text-gray-600 hover:text-ink border-transparent bg-transparent"
+                  }`}
                 >
                   <div className="flex items-center gap-3 overflow-hidden">
                     <span className="text-sm shrink-0">{item.icon}</span>
@@ -581,7 +716,8 @@ const CommandPalette = () => {
                 No matching results found
               </p>
               <p className="text-[11px] text-gray-400">
-                Try searching for &quot;Next.js&quot;, &quot;Projects&quot;, &quot;Skills&quot;, &quot;Resume&quot; or &quot;Theme&quot;.
+                Try searching for &quot;Next.js&quot;, &quot;Projects&quot;,
+                &quot;Skills&quot;, &quot;Resume&quot; or &quot;Theme&quot;.
               </p>
             </div>
           )}

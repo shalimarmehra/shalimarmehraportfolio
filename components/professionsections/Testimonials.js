@@ -160,15 +160,23 @@ const Testimonials = () => {
     };
   }, []);
 
-  // Lock background scroll when modal is open
+  // Lock background scroll & support Escape key when modal is open
   useEffect(() => {
-    if (isModalOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isModalOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsModalOpen(false);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isModalOpen]);
 
@@ -176,7 +184,7 @@ const Testimonials = () => {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="py-24 relative overflow-hidden bg-cream"
+      className="py-24 relative overflow-hidden bg-cream scroll-mt-32"
     >
       {/* Watermark — between Pinterest (06) and Playground (07) this is 06.5 so use subtle star */}
       <div
@@ -193,9 +201,7 @@ const Testimonials = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="cross-marker mb-4 block text-crimson text-lg">
-            ✦
-          </span>
+          <span className="cross-marker mb-4 block text-crimson" aria-hidden="true" />
           <h2 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
             Client Testimonials
           </h2>
@@ -291,9 +297,7 @@ const Testimonials = () => {
 
             {/* Modal Header */}
             <div className="mb-6 border-b border-warm-gray-200 pb-4">
-              <span className="cross-marker mb-1 block text-crimson text-sm">
-                ✦
-              </span>
+              <span className="cross-marker mb-1 block text-crimson" aria-hidden="true" />
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight">
                 All Testimonials
               </h3>

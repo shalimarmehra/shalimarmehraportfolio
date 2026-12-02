@@ -55,6 +55,38 @@ const themes = [
   },
 ];
 
+const applyThemeToDocument = (theme) => {
+  if (!theme || typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.style.setProperty("--accent-primary", theme.primary);
+  root.style.setProperty("--accent-primary-rgb", theme.primaryRgb);
+  root.style.setProperty("--accent-secondary", theme.secondary);
+  root.style.setProperty("--accent-secondary-rgb", theme.secondaryRgb);
+  root.style.setProperty("--accent-light", theme.light);
+  root.style.setProperty("--accent-50", theme.bg50);
+
+  const styleId = "custom-selection-style";
+  let styleEl = document.getElementById(styleId);
+  if (!styleEl) {
+    styleEl = document.createElement("style");
+    styleEl.id = styleId;
+    document.head.appendChild(styleEl);
+  }
+  styleEl.innerHTML = `
+    ::selection {
+      background-color: rgba(${theme.primaryRgb}, 0.15) !important;
+    }
+  `;
+
+  try {
+    localStorage.setItem("portfolio-theme", theme.id);
+  } catch (e) {}
+
+  window.dispatchEvent(
+    new CustomEvent("portfolio-theme-change", { detail: theme }),
+  );
+};
+
 const ThemeCustomizer = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTheme, setActiveTheme] = useState("crimson");
@@ -73,51 +105,33 @@ const ThemeCustomizer = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen]);
 
-  // Load saved theme on mount
+  // Load saved theme on mount and stay in sync with external theme changes
   useEffect(() => {
     try {
       const saved = localStorage.getItem("portfolio-theme");
       if (saved) {
         const found = themes.find((t) => t.id === saved);
         if (found) {
-          applyTheme(found);
+          setActiveTheme(found.id);
+          applyThemeToDocument(found);
         }
       }
     } catch (e) {}
+
+    const handleThemeChange = (e) => {
+      if (e.detail && e.detail.id) {
+        setActiveTheme(e.detail.id);
+      }
+    };
+
+    window.addEventListener("portfolio-theme-change", handleThemeChange);
+    return () =>
+      window.removeEventListener("portfolio-theme-change", handleThemeChange);
   }, []);
 
   const applyTheme = (theme) => {
     setActiveTheme(theme.id);
-    const root = document.documentElement;
-    root.style.setProperty("--accent-primary", theme.primary);
-    root.style.setProperty("--accent-primary-rgb", theme.primaryRgb);
-    root.style.setProperty("--accent-secondary", theme.secondary);
-    root.style.setProperty("--accent-secondary-rgb", theme.secondaryRgb);
-    root.style.setProperty("--accent-light", theme.light);
-    root.style.setProperty("--accent-50", theme.bg50);
-
-    // For elements that styled with standard Tailwind selection fallback
-    const styleId = "custom-selection-style";
-    let styleEl = document.getElementById(styleId);
-    if (!styleEl) {
-      styleEl = document.createElement("style");
-      styleEl.id = styleId;
-      document.head.appendChild(styleEl);
-    }
-    styleEl.innerHTML = `
-      ::selection {
-        background-color: rgba(${theme.primaryRgb}, 0.15) !important;
-      }
-    `;
-
-    try {
-      localStorage.setItem("portfolio-theme", theme.id);
-    } catch (e) {}
-
-    // Dispatch global theme change event
-    window.dispatchEvent(
-      new CustomEvent("portfolio-theme-change", { detail: theme }),
-    );
+    applyThemeToDocument(theme);
   };
 
   return (
@@ -180,4 +194,4 @@ const ThemeCustomizer = () => {
 };
 
 export default ThemeCustomizer;
-export { themes };
+export { themes, applyThemeToDocument };

@@ -1,5 +1,6 @@
 "use client";
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   FaGithub,
   FaAngleUp,
@@ -11,20 +12,38 @@ import {
   FaCompass,
   FaChurch,
 } from "react-icons/fa";
-import { IoLogoLinkedin, IoLogoYoutube, IoMdMail } from "react-icons/io";
-import { FaSquareInstagram, FaCode } from "react-icons/fa6";
+import {
+  IoLogoLinkedin,
+  IoLogoYoutube,
+  IoMdMail,
+  IoMdCheckmark,
+} from "react-icons/io";
+import { FaSquareInstagram } from "react-icons/fa6";
 
 const Footer = ({ viewState = "profession" }) => {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2026);
+  const [greeting, setGreeting] = useState("");
+  const [emailCopied, setEmailCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+  const pathname = usePathname();
+  const router = useRouter();
 
-  const getGreeting = () => {
-    const hour = new Date().getHours();
-    if (hour < 6) return "Burning the midnight oil? 🌙";
-    if (hour < 12) return "Good morning! ☕";
-    if (hour < 17) return "Good afternoon! ☀️";
-    if (hour < 21) return "Good evening! 🌆";
-    return "Night owl mode! 🦉";
-  };
+  const isPassion = viewState === "passion";
+
+  useEffect(() => {
+    const now = new Date();
+    setCurrentYear(now.getFullYear());
+    const hour = now.getHours();
+    if (hour < 6) setGreeting("Burning the midnight oil? 🌙");
+    else if (hour < 12) setGreeting("Good morning! ☕");
+    else if (hour < 17) setGreeting("Good afternoon! ☀️");
+    else if (hour < 21) setGreeting("Good evening! 🌆");
+    else setGreeting("Night owl mode! 🦉");
+
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const handleScrollTo = (id) => {
     if (id === "top") {
@@ -33,15 +52,27 @@ const Footer = ({ viewState = "profession" }) => {
     }
     const element = document.getElementById(id);
     if (element) {
-      const navHeight = 72;
+      const navOffset = document.getElementById("portfolio-toggle-container")
+        ? 118
+        : 76;
       const offsetPosition =
-        element.getBoundingClientRect().top + window.scrollY - navHeight;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+        element.getBoundingClientRect().top + window.scrollY - navOffset;
+      window.scrollTo({ top: Math.max(0, offsetPosition), behavior: "smooth" });
+      return;
+    }
+
+    if (pathname !== "/") {
+      router.push(`/#${id}`);
     }
   };
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText("contact@shalimarmehra.com");
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard?.writeText("contact@shalimarmehra.com");
+      setEmailCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setEmailCopied(false), 2000);
+    } catch (e) {}
   };
 
   const socials = [
@@ -70,6 +101,7 @@ const Footer = ({ viewState = "profession" }) => {
   const professionLinks = [
     { label: "Bio", id: "quick-bio", icon: null },
     { label: "Projects", id: "projects", icon: null },
+    { label: "DevDossier", id: "devdossier", icon: null },
     { label: "Experience", id: "experience", icon: null },
     { label: "Skills", id: "skills", icon: null },
     { label: "About", id: "about", icon: null },
@@ -78,7 +110,7 @@ const Footer = ({ viewState = "profession" }) => {
 
   const passionLinks = [
     {
-      label: "Overview",
+      label: "3D Atlas",
       id: "creative-overview",
       icon: <FaGlobe className="text-[10px]" />,
     },
@@ -109,62 +141,114 @@ const Footer = ({ viewState = "profession" }) => {
     },
   ];
 
-  const navLinks = viewState === "passion" ? passionLinks : professionLinks;
+  const navLinks = isPassion ? passionLinks : professionLinks;
 
   return (
-    <footer className="bg-ink text-white relative overflow-hidden">
-      {/* Decorative crimson gradient top rule */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-crimson to-transparent opacity-60" />
+    <footer
+      className={`text-white relative overflow-hidden transition-colors duration-700 ${
+        isPassion ? "bg-[#040A08]" : "bg-[#111114]"
+      }`}
+    >
+      {/* Top Horizon Accent Line */}
+      <div
+        className={`h-px w-full bg-gradient-to-r from-transparent to-transparent ${
+          isPassion ? "via-amber-500/70" : "via-crimson opacity-60"
+        }`}
+      />
+
+      {/* Distinct Mode Background Pattern */}
+      {isPassion ? (
+        <>
+          <div className="absolute inset-0 bg-topo-contours opacity-50 pointer-events-none" />
+          <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[700px] h-[280px] rounded-full bg-emerald-500/10 blur-[130px] pointer-events-none" />
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+          }}
+        />
+      )}
 
       {/* Large background watermark */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-        <span className="font-serif font-bold text-[12vw] text-white/[0.03] whitespace-nowrap tracking-tight">
-          SHALIMAR MEHRA
+        <span className="font-serif font-bold text-[12vw] text-white/[0.025] whitespace-nowrap tracking-tight">
+          {isPassion ? "KEEP EXPLORING" : "SHALIMAR MEHRA"}
         </span>
       </div>
 
       <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-10">
-        {/* ── Main Grid ───────────────────────────────────────────── */}
+        {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Col 1+2 — Brand block */}
           <div className="lg:col-span-2 space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 flex items-center justify-center rounded-xl bg-crimson text-white font-serif font-bold text-lg shadow-lg shadow-crimson/20">
-                SM.
+              <div
+                className={`w-11 h-11 flex items-center justify-center rounded-xl font-serif font-bold text-lg shadow-lg ${
+                  isPassion
+                    ? "bg-gradient-to-br from-amber-500 to-emerald-500 text-[#040A08] shadow-amber-500/20"
+                    : "bg-crimson text-white shadow-crimson/20"
+                }`}
+              >
+                {isPassion ? <FaCompass /> : "SM."}
               </div>
               <div>
                 <p className="font-serif font-bold text-lg text-white leading-none">
                   Shalimar Mehra
                 </p>
-                <p className="text-[10px] text-white/40 uppercase tracking-widest font-medium mt-0.5">
-                  {viewState === "passion"
-                    ? "Creator · Camera Op · Gamer"
-                    : "Full-Stack Developer · AI Enthusiast"}
+                <p className="text-[10px] text-white/45 uppercase tracking-widest font-medium mt-1">
+                  {isPassion
+                    ? "Traveler · Videographer · Gamer · Media"
+                    : "Full-Stack Developer · Founder @ DevDossier"}
                 </p>
               </div>
             </div>
 
-            <p className="text-sm text-white/50 leading-relaxed max-w-sm">
-              {viewState === "passion"
-                ? "Beyond the code — exploring creativity through videography, faith, gaming, and community. Always showing up, always curious."
-                : "Building premium digital experiences at the intersection of design and engineering. Available for freelance and collaboration."}
+            <p className="text-sm text-white/55 leading-relaxed max-w-sm">
+              {isPassion
+                ? "Field dispatches beyond the terminal — exploring high-altitude trails, cinematic frames, gaming realms, and live church production."
+                : "Building high-performance digital architectures and refined interfaces at the intersection of engineering and AI."}
             </p>
 
-            <div className="flex items-center gap-2 text-white/40 text-xs font-medium">
-              <FaMapMarkerAlt className="text-crimson shrink-0" />
-              <span>New Delhi, India</span>
+            <div className="flex items-center gap-2 text-white/45 text-xs font-medium font-mono">
+              <FaMapMarkerAlt
+                className={`${isPassion ? "text-amber-400" : "text-crimson"} shrink-0`}
+              />
+              <span>
+                {isPassion
+                  ? "Basecamp: 28.6139° N, 77.2090° E · New Delhi"
+                  : "New Delhi, India"}
+              </span>
             </div>
 
             {/* Availability Status */}
             <div className="flex items-center gap-2 text-xs font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_6px_rgba(16,185,129,0.6)]" />
-              <span className="text-emerald-400/80">
-                Available for Projects
+              <span
+                className={`w-2 h-2 rounded-full animate-pulse ${
+                  isPassion
+                    ? "bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.6)]"
+                    : "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.6)]"
+                }`}
+              />
+              <span
+                className={
+                  isPassion ? "text-amber-300/90" : "text-emerald-400/85"
+                }
+              >
+                {isPassion
+                  ? "45+ Cities Explored · Always Curious"
+                  : "Available for Projects"}
               </span>
             </div>
 
             {/* Time Greeting */}
-            <p className="text-white/25 text-xs font-medium">{getGreeting()}</p>
+            {greeting && (
+              <p className="text-white/30 text-xs font-medium">{greeting}</p>
+            )}
 
             {/* Social icon row */}
             <div className="flex items-center gap-2">
@@ -175,7 +259,11 @@ const Footer = ({ viewState = "profession" }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-crimson hover:border-crimson transition-all duration-200"
+                  className={`w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/55 transition-all duration-200 ${
+                    isPassion
+                      ? "hover:text-[#040A08] hover:bg-amber-400 hover:border-amber-400"
+                      : "hover:text-white hover:bg-crimson hover:border-crimson"
+                  }`}
                 >
                   {s.icon}
                 </a>
@@ -185,18 +273,24 @@ const Footer = ({ viewState = "profession" }) => {
 
           {/* Col 3 — Quick links */}
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 mb-5">
-              {viewState === "passion" ? "Explore Passions" : "Navigate"}
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/35 mb-5">
+              {isPassion ? "Expedition Log" : "Studio Index"}
             </p>
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.id}>
                   <button
                     onClick={() => handleScrollTo(link.id)}
-                    className="flex items-center gap-2 text-white/50 hover:text-white text-sm font-medium transition-colors duration-200 group"
+                    className="flex items-center gap-2 text-white/55 hover:text-white text-sm font-medium transition-colors duration-200 group"
                   >
                     {link.icon && (
-                      <span className="text-crimson">{link.icon}</span>
+                      <span
+                        className={
+                          isPassion ? "text-amber-400" : "text-crimson"
+                        }
+                      >
+                        {link.icon}
+                      </span>
                     )}
                     <span className="group-hover:translate-x-0.5 transition-transform duration-200">
                       {link.label}
@@ -209,9 +303,9 @@ const Footer = ({ viewState = "profession" }) => {
 
           {/* Col 4 — Contact / Connect */}
           <div>
-            {viewState === "profession" ? (
+            {!isPassion ? (
               <>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 mb-5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/35 mb-5">
                   Let&apos;s Talk
                 </p>
                 <div className="space-y-4">
@@ -220,9 +314,15 @@ const Footer = ({ viewState = "profession" }) => {
                     title="Click to copy email"
                     className="flex items-start gap-2.5 group text-left"
                   >
-                    <IoMdMail className="text-crimson mt-0.5 shrink-0" />
-                    <span className="text-sm text-white/50 group-hover:text-white transition-colors break-all">
-                      contact@shalimarmehra.com
+                    {emailCopied ? (
+                      <IoMdCheckmark className="text-emerald-400 mt-0.5 shrink-0" />
+                    ) : (
+                      <IoMdMail className="text-crimson mt-0.5 shrink-0" />
+                    )}
+                    <span className="text-sm text-white/55 group-hover:text-white transition-colors break-all">
+                      {emailCopied
+                        ? "Copied to clipboard!"
+                        : "contact@shalimarmehra.com"}
                     </span>
                   </button>
                   <a
@@ -232,7 +332,7 @@ const Footer = ({ viewState = "profession" }) => {
                     <span className="text-crimson mt-0.5 shrink-0 text-sm">
                       📞
                     </span>
-                    <span className="text-sm text-white/50 group-hover:text-white transition-colors">
+                    <span className="text-sm text-white/55 group-hover:text-white transition-colors">
                       +91 95603 62339
                     </span>
                   </a>
@@ -250,30 +350,38 @@ const Footer = ({ viewState = "profession" }) => {
               </>
             ) : (
               <>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 mb-5">
-                  Connect With Me
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/35 mb-5">
+                  Field Dispatch
                 </p>
-                <div className="space-y-3">
-                  <p className="text-sm text-white/50 leading-relaxed">
-                    Want to collaborate on a video project, attend an event
-                    together, or just say hey?
+                <div className="space-y-3.5">
+                  <p className="text-sm text-white/55 leading-relaxed">
+                    Up for a road trip, creative video shoot, tabletop campaign,
+                    or media production? Drop a signal.
                   </p>
                   <button
                     onClick={copyEmail}
                     title="Click to copy"
-                    className="flex items-center gap-2 text-crimson hover:text-white text-sm font-medium transition-colors"
+                    className="flex items-center gap-2 text-amber-400 hover:text-white text-sm font-medium transition-colors"
                   >
-                    <IoMdMail />
-                    <span>contact@shalimarmehra.com</span>
+                    {emailCopied ? (
+                      <IoMdCheckmark className="text-emerald-400" />
+                    ) : (
+                      <IoMdMail />
+                    )}
+                    <span>
+                      {emailCopied
+                        ? "Copied to clipboard!"
+                        : "contact@shalimarmehra.com"}
+                    </span>
                   </button>
                   <div className="pt-1">
                     <a
-                      href="https://www.linkedin.com/in/shalimarmehra/"
+                      href="https://youtube.com/@shalimarmehra"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-white/10 hover:border-crimson text-white/50 hover:text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-full transition-all duration-200"
+                      className="inline-flex items-center gap-2 border border-amber-500/30 hover:border-amber-400 bg-amber-500/10 text-amber-300 hover:text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-full transition-all duration-200"
                     >
-                      Say Hello →
+                      Watch Vlogs →
                     </a>
                   </div>
                 </div>
@@ -282,26 +390,42 @@ const Footer = ({ viewState = "profession" }) => {
           </div>
         </div>
 
-        {/* ── Divider ─────────────────────────────────────────────── */}
-        <div className="h-px bg-white/[0.06] mb-8" />
+        {/* Divider */}
+        <div className="h-px bg-white/[0.08] mb-8" />
 
-        {/* ── Bottom Bar ──────────────────────────────────────────── */}
+        {/* Bottom Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[11px] text-white/30 font-medium">
+          <p className="text-[11px] text-white/35 font-medium">
             © {currentYear} Shalimar Mehra — All rights reserved.
           </p>
 
-          <p className="text-[10px] text-white/20 uppercase tracking-widest font-medium flex items-center gap-1.5">
-            Crafted with <FaHeart className="text-crimson animate-pulse" />{" "}
-            using Next.js & Tailwind
+          <p className="text-[10px] text-white/25 uppercase tracking-widest font-medium flex items-center gap-1.5">
+            {isPassion ? (
+              <>
+                Explored with{" "}
+                <FaCompass className="text-amber-400 animate-pulse" /> across
+                horizons
+              </>
+            ) : (
+              <>
+                Crafted with <FaHeart className="text-crimson animate-pulse" />{" "}
+                using Next.js & Tailwind
+              </>
+            )}
           </p>
 
           <button
             onClick={() => handleScrollTo("top")}
-            className="flex items-center gap-2 text-white/30 hover:text-white text-xs font-medium transition-colors group"
+            className="flex items-center gap-2 text-white/35 hover:text-white text-xs font-medium transition-colors group"
           >
             <span>Back to top</span>
-            <span className="w-7 h-7 bg-white/5 border border-white/10 rounded-full flex items-center justify-center group-hover:bg-crimson group-hover:border-crimson transition-all">
+            <span
+              className={`w-7 h-7 bg-white/5 border border-white/10 rounded-full flex items-center justify-center transition-all ${
+                isPassion
+                  ? "group-hover:bg-amber-500 group-hover:text-[#040A08] group-hover:border-amber-400"
+                  : "group-hover:bg-crimson group-hover:border-crimson"
+              }`}
+            >
               <FaAngleUp className="text-xs" />
             </span>
           </button>

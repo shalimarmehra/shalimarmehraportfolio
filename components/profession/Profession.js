@@ -14,43 +14,51 @@ import ContactForm from "../ContactForm";
 
 const Profession = () => {
   return (
-    <>
-      {/* 01 — Hero */}
-      <Hero />
+    <div className="relative bg-cream text-ink overflow-x-clip">
+      {/* Subtle Architectural 3D Grid Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-arch-grid opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_85%)] z-0"
+      />
 
-      {/* Tech Ticker Band */}
-      <TechTicker />
+      <div className="relative z-10">
+        {/* 01 — Hero */}
+        <Hero />
 
-      {/* 02 — Selected Works */}
-      <Projects />
+        {/* Tech Ticker Band */}
+        <TechTicker />
 
-      {/* 03 — DevDossier Digital Studio & Business */}
-      <DevDossierSection />
+        {/* 02 — Selected Works */}
+        <Projects />
 
-      {/* 04 — Dev Dossier YouTube Channel */}
-      <YouTubeSection />
+        {/* 03 — DevDossier Digital Studio & Business */}
+        <DevDossierSection />
 
-      {/* 05 — Professional Journey */}
-      <Experience />
+        {/* 04 — Dev Dossier YouTube Channel */}
+        <YouTubeSection />
 
-      {/* 06 — Technical Expertise */}
-      <Skills />
+        {/* 05 — Professional Journey */}
+        <Experience />
 
-      {/* 07 — Design Inspiration (Pinterest) */}
-      <PinterestSection />
+        {/* 06 — Technical Expertise */}
+        <Skills />
 
-      {/* 08 — Client Testimonials */}
-      <Testimonials />
+        {/* 07 — Design Inspiration (Pinterest) */}
+        <PinterestSection />
 
-      {/* 09 — Live Code Playground */}
-      <Playground />
+        {/* 08 — Client Testimonials */}
+        <Testimonials />
 
-      {/* 10 — About Me */}
-      <About />
+        {/* 09 — Live Code Playground */}
+        <Playground />
 
-      {/* 11 — Contact */}
-      <ContactForm />
-    </>
+        {/* 10 — About Me */}
+        <About />
+
+        {/* 11 — Contact */}
+        <ContactForm themeVariant="profession" sectionNumber="10" />
+      </div>
+    </div>
   );
 };
 

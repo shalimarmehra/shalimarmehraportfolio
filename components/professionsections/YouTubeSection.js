@@ -1,60 +1,57 @@
 "use client";
 import React, { useRef, useEffect, useState } from "react";
-import { FaYoutube, FaPlay, FaEye } from "react-icons/fa";
-import { HiArrowRight, HiArrowLeft } from "react-icons/hi";
+import { FaYoutube } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 const formatNumber = (num) => {
-  if (!num) return "0";
+  if (num === null || num === undefined || num === "") return "0";
+  const parsed = Number(num);
+  if (isNaN(parsed)) return String(num);
   return new Intl.NumberFormat("en-US", {
     notation: "compact",
     compactDisplay: "short",
-  }).format(num);
+  }).format(parsed);
 };
 
 const YouTubeSection = ({ handle = "devdossier" }) => {
   const sectionRef = useRef(null);
   const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
+    let active = true;
     async function fetchStats() {
       try {
         const res = await fetch(`/api/youtube/${handle}`);
-        if (!res.ok) {
-          throw new Error("Failed to fetch YouTube stats");
+        if (res.ok && active) {
+          const data = await res.json();
+          setStats(data);
         }
-        const data = await res.json();
-        setStats(data);
       } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
+        console.error(err);
       }
     }
 
     fetchStats();
+    return () => {
+      active = false;
+    };
   }, [handle]);
 
   useEffect(() => {
     if (stats) {
+      gsap.registerPlugin(ScrollTrigger);
       ScrollTrigger.refresh();
     }
   }, [stats]);
 
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-  }, []);
+  const suffix = stats?.isFallback ? "+" : "";
 
   return (
     <section
       ref={sectionRef}
       id="youtube"
-      className="py-24 relative overflow-hidden bg-ink"
+      className="py-24 relative overflow-hidden bg-ink scroll-mt-32"
     >
       {/* BG accent glow */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0">
@@ -104,7 +101,7 @@ const YouTubeSection = ({ handle = "devdossier" }) => {
           <div className="flex flex-wrap gap-4 shrink-0">
             <div className="text-center px-6 py-3 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
               <p className="font-serif text-2xl font-bold text-[#FF0000]">
-                {stats ? formatNumber(stats.subscriberCount) : "15.4K+"}
+                {stats ? `${formatNumber(stats.subscriberCount)}${suffix}` : "15.4K+"}
               </p>
               <p className="text-[10px] uppercase tracking-widest text-gray-400 mt-1">
                 Subscribers
@@ -112,7 +109,7 @@ const YouTubeSection = ({ handle = "devdossier" }) => {
             </div>
             <div className="text-center px-6 py-3 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
               <p className="font-serif text-2xl font-bold text-white">
-                {stats ? formatNumber(stats.viewCount) : "120K+"}
+                {stats ? `${formatNumber(stats.viewCount)}${suffix}` : "120K+"}
               </p>
               <p className="text-[10px] uppercase tracking-widest text-gray-400 mt-1">
                 Total Views
@@ -120,7 +117,7 @@ const YouTubeSection = ({ handle = "devdossier" }) => {
             </div>
             <div className="text-center px-6 py-3 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
               <p className="font-serif text-2xl font-bold text-white">
-                {stats ? formatNumber(stats.videoCount) : "40+"}
+                {stats ? `${formatNumber(stats.videoCount)}${suffix}` : "40+"}
               </p>
               <p className="text-[10px] uppercase tracking-widest text-gray-400 mt-1">
                 Tutorials

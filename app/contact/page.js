@@ -7,7 +7,7 @@ const ContactPage = () => {
     <>
       <NavBar />
       <div className="pt-[72px]">
-        <ContactForm />
+        <ContactForm sectionNumber="01" />
         <Footer />
       </div>
     </>

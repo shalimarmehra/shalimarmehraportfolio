@@ -1,8 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import { FaTerminal, FaTimes } from "react-icons/fa";
-import { IoMdCheckmark } from "react-icons/io";
-import { themes } from "./ThemeCustomizer";
+import { themes, applyThemeToDocument } from "./ThemeCustomizer";
 
 const quotes = [
   "To understand recursion, one must first understand recursion.",
@@ -26,12 +25,33 @@ const TerminalConsole = () => {
   const consoleEndRef = useRef(null);
   const canvasRef = useRef(null);
   const drawerRef = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
       consoleEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [history, isOpen]);
+
+  // Focus input & allow Escape key when drawer opens
+  useEffect(() => {
+    if (!isOpen) return;
+    const focusTimer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 150);
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   // Handle custom toggle event
   useEffect(() => {
@@ -63,25 +83,42 @@ const TerminalConsole = () => {
   useEffect(() => {
     if (!matrixMode || !isOpen) return;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !canvas.parentElement) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const readAccentColor = () => {
+      const val = getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent-primary")
+        .trim();
+      return val || "#C62828";
+    };
+
+    let accentColor = readAccentColor();
+    let columns = 0;
+    let yPositions = [];
 
     const resizeCanvas = () => {
+      if (!canvas.parentElement) return;
       canvas.width = canvas.parentElement.clientWidth;
       canvas.height = canvas.parentElement.clientHeight;
+      columns = Math.max(1, Math.floor(canvas.width / 12));
+      yPositions = Array(columns).fill(0);
+    };
+
+    const handleThemeChange = () => {
+      accentColor = readAccentColor();
     };
 
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
-
-    const columns = Math.floor(canvas.width / 12);
-    const yPositions = Array(columns).fill(0);
+    window.addEventListener("portfolio-theme-change", handleThemeChange);
 
     const matrixRain = () => {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = "var(--accent-primary, #C62828)"; // Rain matches active accent color!
+      ctx.fillStyle = accentColor;
       ctx.font = "10px monospace";
 
       yPositions.forEach((y, index) => {
@@ -102,6 +139,7 @@ const TerminalConsole = () => {
     return () => {
       clearInterval(interval);
       window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("portfolio-theme-change", handleThemeChange);
     };
   }, [matrixMode, isOpen]);
 
@@ -116,7 +154,6 @@ const TerminalConsole = () => {
     ];
     const cmdLower = cmdClean.toLowerCase();
 
-    // Command parser
     if (cmdLower === "help") {
       newHistory.push(
         { text: "Available Commands:", type: "output" },
@@ -198,44 +235,22 @@ const TerminalConsole = () => {
           type: "output",
         },
         {
-          text: "Type the name in search or click navbar to view details.",
+          text: "6. DevFlow AI & Automation Platform (Next.js, TypeScript, AI)",
+          type: "output",
+        },
+        {
+          text: "Type the name in Cmd+K search or click navbar to view details.",
           type: "output",
         },
       );
     } else if (cmdLower.startsWith("theme")) {
-      const parts = cmdLower.split(" ");
+      const parts = cmdLower.split(/\s+/);
       const themeId = parts[1];
 
       if (themeId) {
         const found = themes.find((t) => t.id === themeId);
         if (found) {
-          const root = document.documentElement;
-          root.style.setProperty("--accent-primary", found.primary);
-          root.style.setProperty("--accent-primary-rgb", found.primaryRgb);
-          root.style.setProperty("--accent-secondary", found.secondary);
-          root.style.setProperty("--accent-secondary-rgb", found.secondaryRgb);
-          root.style.setProperty("--accent-light", found.light);
-          root.style.setProperty("--accent-50", found.bg50);
-
-          const styleId = "custom-selection-style";
-          let styleEl = document.getElementById(styleId);
-          if (!styleEl) {
-            styleEl = document.createElement("style");
-            styleEl.id = styleId;
-            document.head.appendChild(styleEl);
-          }
-          styleEl.innerHTML = `
-            ::selection {
-              background-color: rgba(${found.primaryRgb}, 0.15) !important;
-            }
-          `;
-
-          try {
-            localStorage.setItem("portfolio-theme", found.id);
-          } catch (e) {}
-          window.dispatchEvent(
-            new CustomEvent("portfolio-theme-change", { detail: found }),
-          );
+          applyThemeToDocument(found);
           newHistory.push({
             text: `Accent color theme changed to: ${found.name}`,
             type: "output",
@@ -297,14 +312,17 @@ const TerminalConsole = () => {
 
       {/* Backdrop overlay */}
       {isOpen && (
-        <div className="fixed inset-0 z-40 bg-ink/20 backdrop-blur-xs transition-opacity duration-300" />
+        <div
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-40 bg-ink/20 backdrop-blur-xs transition-opacity duration-300"
+        />
       )}
 
       {/* Slide-out Drawer Panel */}
       <div
         ref={drawerRef}
         className={`fixed top-0 right-0 h-screen w-full sm:w-[480px] bg-black/95 text-emerald-400 z-50 shadow-2xl flex flex-col font-mono transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+          isOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
         }`}
       >
         {/* Header Bar */}
@@ -338,11 +356,14 @@ const TerminalConsole = () => {
         </div>
 
         {/* Console Viewport */}
-        <div className="flex-1 overflow-y-auto p-6 text-xs space-y-1.5 relative scrollbar-thin">
+        <div
+          onClick={() => inputRef.current?.focus()}
+          className="flex-1 overflow-y-auto p-6 text-xs space-y-1.5 relative scrollbar-thin"
+        >
           {matrixMode && (
             <canvas
               ref={canvasRef}
-              className="absolute inset-0 pointer-events-none opacity-20 z-0"
+              className="absolute inset-0 pointer-events-none opacity-35 z-0"
             />
           )}
 
@@ -356,7 +377,6 @@ const TerminalConsole = () => {
               if (line.type === "input") color = "text-sky-300";
               if (line.type === "system") color = "text-gray-500 font-semibold";
 
-              // If terminal matches dynamic style
               if (line.type === "output" && !line.text.startsWith("  ")) {
                 color = "text-white font-bold";
               }
@@ -380,10 +400,11 @@ const TerminalConsole = () => {
                 <span className="hidden xs:inline">visitor@shalimar:</span>~$
               </span>
               <input
+                ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                className="flex-1 bg-transparent text-emerald-400 focus:outline-none placeholder-emerald-950/40 font-mono text-xs"
+                className="flex-1 bg-transparent text-emerald-400 focus:outline-none placeholder-emerald-500/40 font-mono text-xs"
                 placeholder="Type command..."
                 autoComplete="off"
                 spellCheck="false"

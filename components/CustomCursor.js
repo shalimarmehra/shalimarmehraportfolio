@@ -4,52 +4,82 @@ import { useEffect, useState, useRef } from "react";
 const CustomCursor = () => {
   const cursorRef = useRef(null);
   const ringRef = useRef(null);
-  const textRef = useRef(null);
   const requestRef = useRef(null);
-
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [ringPosition, setRingPosition] = useState({ x: -100, y: -100 });
+  const posRef = useRef({ x: -100, y: -100 });
+  const ringPosRef = useRef({ x: -100, y: -100 });
+  const hasMovedRef = useRef(false);
 
   const [isHovering, setIsHovering] = useState(false);
   const [cursorText, setCursorText] = useState("");
   const [isVisible, setIsVisible] = useState(false);
+  const [isSuppressed, setIsSuppressed] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(pointer: fine)");
     if (!mediaQuery.matches) return;
 
-    setIsVisible(true);
-    document.body.classList.add("cursor-none");
+    document.body.classList.add("custom-cursor-enabled");
 
     const onMouseMove = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY });
+      posRef.current = { x: e.clientX, y: e.clientY };
+      if (!hasMovedRef.current) {
+        hasMovedRef.current = true;
+        ringPosRef.current = { x: e.clientX, y: e.clientY };
+        setIsVisible(true);
+      }
     };
 
-    const updateRingPosition = () => {
-      setRingPosition((prev) => {
-        const dx = position.x - prev.x;
-        const dy = position.y - prev.y;
-        return {
-          x: prev.x + dx * 0.15,
-          y: prev.y + dy * 0.15,
-        };
-      });
-      requestRef.current = requestAnimationFrame(updateRingPosition);
+    const updatePositions = () => {
+      const target = posRef.current;
+      const prev = ringPosRef.current;
+
+      const nextRingX = prev.x + (target.x - prev.x) * 0.16;
+      const nextRingY = prev.y + (target.y - prev.y) * 0.16;
+      ringPosRef.current = { x: nextRingX, y: nextRingY };
+
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0) translate(-50%, -50%)`;
+      }
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${nextRingX}px, ${nextRingY}px, 0) translate(-50%, -50%)`;
+      }
+
+      requestRef.current = requestAnimationFrame(updatePositions);
     };
 
     const onMouseOver = (e) => {
       const target = e.target;
-      // Search up the DOM tree for a cursor-text attribute or a clickable element
+      if (!(target instanceof Element)) {
+        setIsHovering(false);
+        setCursorText("");
+        setIsSuppressed(false);
+        return;
+      }
+
+      const tagName = target.tagName.toLowerCase();
+      if (
+        tagName === "input" ||
+        tagName === "textarea" ||
+        tagName === "select" ||
+        tagName === "iframe"
+      ) {
+        setIsSuppressed(true);
+        setIsHovering(false);
+        setCursorText("");
+        return;
+      }
+      setIsSuppressed(false);
+
       const cursorElement = target.closest("[data-cursor-text]");
       const cursorTextAttr = cursorElement
         ? cursorElement.getAttribute("data-cursor-text")
         : null;
 
       const isClickable =
-        target.tagName?.toLowerCase() === "a" ||
-        target.tagName?.toLowerCase() === "button" ||
-        target.closest("a") ||
-        target.closest("button") ||
+        tagName === "a" ||
+        tagName === "button" ||
+        Boolean(target.closest("a")) ||
+        Boolean(target.closest("button")) ||
         target.getAttribute("role") === "button";
 
       if (cursorTextAttr) {
@@ -64,54 +94,82 @@ const CustomCursor = () => {
       }
     };
 
-    const onMouseOut = () => {
+    const onMouseLeave = () => {
+      hasMovedRef.current = false;
+      setIsVisible(false);
       setIsHovering(false);
       setCursorText("");
     };
 
-    document.addEventListener("mousemove", onMouseMove);
-    document.addEventListener("mouseover", onMouseOver);
-    document.addEventListener("mouseout", onMouseOut);
+    const onMouseEnter = () => {
+      if (hasMovedRef.current) {
+        setIsVisible(true);
+      }
+    };
 
-    requestRef.current = requestAnimationFrame(updateRingPosition);
+    document.addEventListener("mousemove", onMouseMove, { passive: true });
+    document.addEventListener("mouseover", onMouseOver);
+    document.documentElement.addEventListener("mouseleave", onMouseLeave);
+    document.documentElement.addEventListener("mouseenter", onMouseEnter);
+
+    requestRef.current = requestAnimationFrame(updatePositions);
 
     return () => {
-      document.body.classList.remove("cursor-none");
+      document.body.classList.remove("custom-cursor-enabled");
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseover", onMouseOver);
-      document.removeEventListener("mouseout", onMouseOut);
-      cancelAnimationFrame(requestRef.current);
+      document.documentElement.removeEventListener("mouseleave", onMouseLeave);
+      document.documentElement.removeEventListener("mouseenter", onMouseEnter);
+      if (requestRef.current) {
+        cancelAnimationFrame(requestRef.current);
+      }
     };
-  }, [position.x, position.y]);
+  }, []);
 
-  if (!isVisible) return null;
+  if (!isVisible || isSuppressed) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden mix-blend-difference">
+    <div className="pointer-events-none fixed inset-0 z-[10000] overflow-hidden mix-blend-difference hidden md:block">
       {/* Inner Dot */}
       <div
         ref={cursorRef}
-        className={`fixed left-0 top-0 w-2 h-2 bg-white rounded-full transition-transform duration-100 ease-out -translate-x-1/2 -translate-y-1/2 ${isHovering ? "scale-0" : "scale-100"}`}
+        className="fixed left-0 top-0"
         style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%) scale(${isHovering ? 0 : 1})`,
+          transform: `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0) translate(-50%, -50%)`,
         }}
-      />
+      >
+        <div
+          className={`w-2 h-2 bg-white rounded-full transition-transform duration-150 ease-out ${
+            isHovering ? "scale-0" : "scale-100"
+          }`}
+        />
+      </div>
 
       {/* Outer Ring / Text Container */}
       <div
         ref={ringRef}
-        className={`fixed left-0 top-0 rounded-full border border-white flex items-center justify-center transition-all duration-300 ease-out -translate-x-1/2 -translate-y-1/2 
-          ${isHovering ? (cursorText ? "w-24 h-24 bg-white border-transparent" : "w-12 h-12 bg-white/20") : "w-8 h-8"}`}
+        className="fixed left-0 top-0"
         style={{
-          transform: `translate3d(${ringPosition.x}px, ${ringPosition.y}px, 0) translate(-50%, -50%)`,
+          transform: `translate3d(${ringPosRef.current.x}px, ${ringPosRef.current.y}px, 0) translate(-50%, -50%)`,
         }}
       >
-        <span
-          ref={textRef}
-          className={`text-black text-[10px] font-bold tracking-[0.2em] uppercase transition-opacity duration-300 whitespace-nowrap ${cursorText ? "opacity-100" : "opacity-0"}`}
+        <div
+          className={`rounded-full border border-white flex items-center justify-center transition-all duration-300 ease-out ${
+            isHovering
+              ? cursorText
+                ? "w-24 h-24 bg-white border-transparent"
+                : "w-12 h-12 bg-white/20"
+              : "w-8 h-8"
+          }`}
         >
-          {cursorText}
-        </span>
+          <span
+            className={`text-black text-[10px] font-bold tracking-[0.2em] uppercase transition-opacity duration-300 whitespace-nowrap ${
+              cursorText ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {cursorText}
+          </span>
+        </div>
       </div>
     </div>
   );

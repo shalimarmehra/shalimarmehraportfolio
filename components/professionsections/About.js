@@ -12,7 +12,7 @@ import { BsYoutube, BsBriefcaseFill } from "react-icons/bs";
 const About = () => {
   const [ref, inView] = useInView({
     triggerOnce: true,
-    threshold: 0.1,
+    threshold: 0.02,
   });
 
   const [activeTab, setActiveTab] = useState("story");
@@ -90,7 +90,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-24 bg-transparent relative overflow-hidden"
+      className="py-24 bg-transparent relative overflow-hidden scroll-mt-32"
       ref={ref}
       style={slideUpAnimation}
     >
@@ -275,7 +275,7 @@ const About = () => {
                     </div>
                   </a>
                   <a
-                    href="https://youtube.com/@shalimarmehra" /* Dev Dossier link placeholder */
+                    href="https://youtube.com/@devdossier"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-start gap-3 p-3.5 rounded-xl bg-cream border border-warm-gray-200 hover:border-crimson transition-all group"

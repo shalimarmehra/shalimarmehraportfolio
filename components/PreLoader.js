@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 const GREETINGS = [
@@ -47,9 +47,34 @@ const PreLoader = ({ onComplete }) => {
   const greetingRef = useRef(null);
   const badgeRef = useRef(null);
   const currentGreetingIdxRef = useRef(-1);
+  const timelineRef = useRef(null);
+  const onCompleteRef = useRef(onComplete);
+  const completedRef = useRef(false);
 
   useEffect(() => {
-    // Lock body scroll during preloader display
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  const finishPreloader = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    document.body.style.overflow = "";
+    if (onCompleteRef.current) onCompleteRef.current();
+  };
+
+  const handleSkip = () => {
+    if (timelineRef.current) {
+      timelineRef.current.kill();
+    }
+    gsap.to(containerRef.current, {
+      yPercent: -100,
+      duration: 0.45,
+      ease: "power3.inOut",
+      onComplete: finishPreloader,
+    });
+  };
+
+  useEffect(() => {
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -58,15 +83,16 @@ const PreLoader = ({ onComplete }) => {
     const tl = gsap.timeline({
       onComplete: () => {
         document.body.style.overflow = originalOverflow || "";
-        if (onComplete) onComplete();
+        finishPreloader();
       },
     });
+    timelineRef.current = tl;
 
     // 1. Initial fade-in of card and elements
     tl.fromTo(
       cardRef.current,
       { opacity: 0, scale: 0.92, y: 30 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "power3.out" }
+      { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "power3.out" },
     );
 
     // 2. Animate counter 0 to 100
@@ -74,40 +100,38 @@ const PreLoader = ({ onComplete }) => {
       counterObj,
       {
         value: 100,
-        duration: 3.8, // Smooth pace for users to appreciate greetings
+        duration: 3.4,
         ease: "power2.inOut",
         onUpdate: () => {
           const val = Math.round(counterObj.value);
 
-          // Update counter percentage with 3-digit padding
           if (counterRef.current) {
             counterRef.current.innerText = `${val.toString().padStart(3, "0")}%`;
           }
 
-          // Update progress bar
           if (progressRef.current) {
             progressRef.current.style.width = `${val}%`;
           }
 
-          // Update status label text
           if (statusTextRef.current) {
-            if (val < 30) statusTextRef.current.innerText = "INITIALIZING ARCHITECTURE";
-            else if (val < 70) statusTextRef.current.innerText = "LOADING ASSETS & REPO";
-            else if (val < 99) statusTextRef.current.innerText = "FINALIZING EXPERIENCE";
+            if (val < 30)
+              statusTextRef.current.innerText = "INITIALIZING ARCHITECTURE";
+            else if (val < 70)
+              statusTextRef.current.innerText = "LOADING ASSETS & REPO";
+            else if (val < 99)
+              statusTextRef.current.innerText = "FINALIZING EXPERIENCE";
             else statusTextRef.current.innerText = "WELCOME";
           }
 
-          // Determine current greeting index
           const index = Math.min(
             Math.floor((counterObj.value / 100) * GREETINGS.length),
-            GREETINGS.length - 1
+            GREETINGS.length - 1,
           );
 
           if (index !== currentGreetingIdxRef.current) {
             currentGreetingIdxRef.current = index;
             const item = GREETINGS[index];
 
-            // Animate greeting text transition
             if (greetingRef.current) {
               greetingRef.current.innerText = item.text;
 
@@ -121,24 +145,23 @@ const PreLoader = ({ onComplete }) => {
                   filter: "blur(0px)",
                   duration: 0.28,
                   ease: "back.out(1.8)",
-                }
+                },
               );
             }
 
-            // Animate badge text transition
             if (badgeRef.current) {
               badgeRef.current.innerText = `[ ${item.code} ]  •  ${item.lang}  —  ${item.script}`;
 
               gsap.fromTo(
                 badgeRef.current,
                 { opacity: 0, y: 6 },
-                { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }
+                { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" },
               );
             }
           }
         },
       },
-      "-=0.2"
+      "-=0.2",
     )
       // 3. Staggered exit animation for contents
       .to(".preloader-content-elem", {
@@ -146,7 +169,7 @@ const PreLoader = ({ onComplete }) => {
         y: -24,
         scale: 0.96,
         stagger: 0.05,
-        duration: 0.45,
+        duration: 0.4,
         ease: "power3.in",
       })
       // 4. Smooth curtain reveal exit upwards
@@ -154,22 +177,22 @@ const PreLoader = ({ onComplete }) => {
         containerRef.current,
         {
           yPercent: -100,
-          duration: 0.85,
+          duration: 0.75,
           ease: "power4.inOut",
         },
-        "-=0.15"
+        "-=0.15",
       );
 
     return () => {
       document.body.style.overflow = originalOverflow || "";
       tl.kill();
     };
-  }, [onComplete]);
+  }, []);
 
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-full h-screen bg-[#0A0A0C] z-[99999] overflow-hidden flex flex-col justify-between p-6 sm:p-10 select-none font-sans"
+      className="fixed inset-0 w-full h-[100dvh] bg-[#0A0A0C] z-[99999] overflow-hidden flex flex-col justify-between p-6 sm:p-10 select-none font-sans"
     >
       {/* Background Ambient Radial Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] sm:w-[700px] sm:h-[700px] bg-crimson/15 rounded-full blur-[140px] pointer-events-none" />
@@ -200,7 +223,13 @@ const PreLoader = ({ onComplete }) => {
         <div className="hidden sm:block text-white/30">
           [ 28.6139° N, 77.2090° E ]
         </div>
-        <div>GLOBAL GREETINGS • 34 LANGS</div>
+        <button
+          type="button"
+          onClick={handleSkip}
+          className="px-3 py-1 rounded-full border border-white/15 bg-white/[0.04] text-white/60 hover:text-white hover:border-white/40 transition-colors tracking-[0.15em]"
+        >
+          SKIP →
+        </button>
       </div>
 
       {/* CENTERPIECE - Luxury Glassmorphic Card */}
@@ -266,7 +295,7 @@ const PreLoader = ({ onComplete }) => {
               className="h-full bg-gradient-to-r from-crimson via-crimson-light to-white rounded-full w-0 transition-all duration-75"
               style={{
                 boxShadow:
-                  "0 0 12px rgba(198, 40, 40, 0.8), 0 0 24px rgba(255, 255, 255, 0.4)",
+                  "0 0 12px rgba(var(--accent-primary-rgb), 0.8), 0 0 24px rgba(255, 255, 255, 0.4)",
               }}
             />
           </div>
@@ -285,4 +314,3 @@ const PreLoader = ({ onComplete }) => {
 };
 
 export default PreLoader;
-

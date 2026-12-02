@@ -9,20 +9,24 @@ const ScrollProgress = () => {
       const scrollHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (scrollHeight > 0) {
-        setProgress((window.scrollY / scrollHeight) * 100);
+        const next = Math.min(100, Math.max(0, (window.scrollY / scrollHeight) * 100));
+        setProgress(next);
+      } else {
+        setProgress(0);
       }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <div
-      className="fixed top-0 left-0 h-[3px] bg-crimson z-50 transition-all duration-75 ease-out"
+      className="fixed top-0 left-0 h-[3px] bg-crimson z-[60] transition-all duration-75 ease-out pointer-events-none"
       style={{
         width: `${progress}%`,
-        boxShadow: "0 0 10px rgba(198, 40, 40, 0.6)",
+        boxShadow: "0 0 10px rgba(var(--accent-primary-rgb), 0.6)",
       }}
     />
   );

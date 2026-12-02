@@ -58,11 +58,18 @@ export default function YouTubeStats({ handle = "devdossier" }) {
   }
 
   const formatNumber = (num) => {
+    if (num === null || num === undefined || num === "") return "0";
+    const parsed = Number(num);
+    if (isNaN(parsed)) return String(num);
     return new Intl.NumberFormat("en-US", {
       notation: "compact",
       compactDisplay: "short",
-    }).format(num);
+    }).format(parsed);
   };
+
+  const subscribeUrl = stats.customUrl
+    ? `https://youtube.com/${stats.customUrl.startsWith("@") ? stats.customUrl : "@" + stats.customUrl}?sub_confirmation=1`
+    : `https://youtube.com/@${handle}?sub_confirmation=1`;
 
   return (
     <div className="w-full max-w-4xl mx-auto relative group">
@@ -76,15 +83,20 @@ export default function YouTubeStats({ handle = "devdossier" }) {
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 relative z-10">
           {/* Channel Logo & Subscribe Button */}
           <div className="flex flex-col items-center gap-4 shrink-0">
-            <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-red-500/30 shadow-2xl shadow-red-500/20">
-              <img
-                src={stats.thumbnailUrl}
-                alt={`${stats.title} profile`}
-                className="w-full h-full object-cover"
-              />
+            <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-red-500/30 shadow-2xl shadow-red-500/20 bg-white/5 flex items-center justify-center">
+              {stats.thumbnailUrl ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={stats.thumbnailUrl}
+                  alt={`${stats.title} profile`}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <FaYoutube className="text-5xl text-red-500" />
+              )}
             </div>
             <a
-              href={`https://youtube.com/${stats.customUrl}?sub_confirmation=1`}
+              href={subscribeUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-medium rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-red-600/30"

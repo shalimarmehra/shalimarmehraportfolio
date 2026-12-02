@@ -10,56 +10,53 @@ const Experience = () => {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const ownTriggers = [];
-    const cards = gsap.utils.toArray(".exp-card");
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray(".exp-card");
 
-    // Animate the line
-    if (lineRef.current) {
-      const lineTween = gsap.fromTo(
-        lineRef.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".timeline-container",
-            start: "top center",
-            end: "bottom center",
-            scrub: 1.5,
+      if (lineRef.current) {
+        gsap.fromTo(
+          lineRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".timeline-container",
+              start: "top center",
+              end: "bottom center",
+              scrub: 1.5,
+            },
           },
-        },
-      );
-      if (lineTween.scrollTrigger) ownTriggers.push(lineTween.scrollTrigger);
-    }
+        );
+      }
 
-    // Animate cards popping in
-    cards.forEach((card, i) => {
-      const dot = card.querySelector(".timeline-dot");
+      cards.forEach((card) => {
+        const dot = card.querySelector(".timeline-dot");
+        const body = card.querySelector(".exp-card-body");
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: card,
-          start: "top 85%",
-          toggleActions: "play none none reverse",
-        },
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        });
+
+        tl.fromTo(
+          dot,
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" },
+        ).fromTo(
+          body,
+          { opacity: 0, x: -30 },
+          { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
+          "-=0.2",
+        );
       });
-      if (tl.scrollTrigger) ownTriggers.push(tl.scrollTrigger);
+    }, sectionRef);
 
-      tl.fromTo(
-        dot,
-        { scale: 0, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" },
-      ).fromTo(
-        card.querySelector(".exp-card-body"),
-        { opacity: 0, x: -30 },
-        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" },
-        "-=0.2",
-      );
-    });
-
-    return () => {
-      ownTriggers.forEach((t) => t.kill());
-    };
+    return () => ctx.revert();
   }, []);
 
   const experiences = [
@@ -96,7 +93,7 @@ const Experience = () => {
     <section
       ref={sectionRef}
       id="experience"
-      className="py-24 relative overflow-hidden"
+      className="py-24 relative overflow-hidden scroll-mt-32"
     >
       {/* Large section number */}
       <div
@@ -108,9 +105,7 @@ const Experience = () => {
 
       <div className="max-w-4xl mx-auto px-6 relative z-10">
         <div className="mb-16 text-center md:text-left relative z-10">
-          <span className="cross-marker mb-4 block text-crimson text-lg">
-            ✦
-          </span>
+          <span className="cross-marker mb-4 block text-crimson" aria-hidden="true" />
           <h2 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
             Professional Journey
           </h2>

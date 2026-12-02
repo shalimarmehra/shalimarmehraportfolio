@@ -20,6 +20,7 @@ import {
   SiTensorflow,
   SiOpenai,
 } from "react-icons/si";
+import Card3D from "../Card3D";
 
 const skillGroups = [
   {
@@ -247,7 +248,7 @@ const Skills = () => {
           if (entry.isIntersecting) setIsVisible(true);
         });
       },
-      { threshold: 0.1 },
+      { threshold: 0.02 },
     );
     if (currentSection) observer.observe(currentSection);
     return () => {
@@ -259,7 +260,7 @@ const Skills = () => {
     <section
       ref={sectionRef}
       id="skills"
-      className="py-24 relative overflow-hidden"
+      className="py-24 relative overflow-hidden scroll-mt-32"
     >
       {/* Large section number (updated to 05) */}
       <div
@@ -272,9 +273,7 @@ const Skills = () => {
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="mb-16 text-center md:text-left relative z-10">
-          <span className="cross-marker mb-4 block text-crimson text-lg">
-            ✦
-          </span>
+          <span className="cross-marker mb-4 block text-crimson" aria-hidden="true" />
           <h2 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
             Technical Expertise
           </h2>
@@ -285,41 +284,47 @@ const Skills = () => {
           <div className="editorial-divider mt-6 w-16 h-px bg-warm-gray-300" />
         </div>
 
-        {/* Skills Cards Grid — each with animated progress bars */}
+        {/* Skills Cards Grid — each with 3D depth & animated progress bars */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 mb-16 relative z-10">
           {skillGroups.map((group, groupIdx) => (
-            <div
+            <Card3D
               key={group.title}
-              className={`bg-white border border-warm-gray-200 rounded-2xl p-6 hover:border-crimson hover:shadow-lg transition-all duration-700 ${
+              intensity={6}
+              glareColor="rgba(var(--accent-primary-rgb), 0.06)"
+              className={`rounded-2xl h-full transition-all duration-700 ${
                 isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-10"
               }`}
-              style={{ transitionDelay: `${groupIdx * 150}ms` }}
             >
-              {/* Group header with coloured accent */}
-              <div className="flex items-center gap-2 border-b border-warm-gray-100 pb-4 mb-6">
-                <div
-                  className="w-1 h-5 rounded-full"
-                  style={{ backgroundColor: group.accent }}
-                />
-                <h3 className="font-serif text-base font-bold text-ink">
-                  {group.title}
-                </h3>
-              </div>
-
-              <div className="space-y-4">
-                {group.skills.map((skill, skillIdx) => (
-                  <SkillBar
-                    key={skill.name}
-                    {...skill}
-                    accent={group.accent}
-                    visible={isVisible}
-                    delay={groupIdx * 150 + skillIdx * 80}
+              <div
+                className="h-full bg-white border border-warm-gray-200 rounded-2xl p-6 hover:border-crimson hover:shadow-lg transition-all duration-500"
+                style={{ transitionDelay: `${groupIdx * 120}ms` }}
+              >
+                {/* Group header with coloured accent */}
+                <div className="flex items-center gap-2 border-b border-warm-gray-100 pb-4 mb-6">
+                  <div
+                    className="w-1 h-5 rounded-full"
+                    style={{ backgroundColor: group.accent }}
                   />
-                ))}
+                  <h3 className="font-serif text-base font-bold text-ink">
+                    {group.title}
+                  </h3>
+                </div>
+
+                <div className="space-y-4">
+                  {group.skills.map((skill, skillIdx) => (
+                    <SkillBar
+                      key={skill.name}
+                      {...skill}
+                      accent={group.accent}
+                      visible={isVisible}
+                      delay={groupIdx * 150 + skillIdx * 80}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
+            </Card3D>
           ))}
         </div>
 
@@ -332,24 +337,30 @@ const Skills = () => {
               { value: "24", suffix: "+", label: "Technologies" },
               { value: "100", suffix: "%", label: "Passion" },
             ].map((metric, i) => (
-              <div
+              <Card3D
                 key={metric.label}
-                className={`bg-white border border-warm-gray-200 rounded-2xl p-6 hover:border-crimson transition-all duration-500 group ${
+                intensity={7}
+                glareColor="rgba(var(--accent-primary-rgb), 0.07)"
+                className={`rounded-2xl transition-all duration-500 ${
                   isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
                 }`}
-                style={{ transitionDelay: `${450 + i * 100}ms` }}
               >
-                <h4 className="font-serif text-4xl font-black text-crimson mb-2 group-hover:scale-110 transition-transform duration-300">
-                  <AnimatedCount
-                    value={metric.value}
-                    suffix={metric.suffix}
-                    isVisible={isVisible}
-                  />
-                </h4>
-                <p className="text-xs uppercase tracking-widest text-gray-500 font-semibold">
-                  {metric.label}
-                </p>
-              </div>
+                <div
+                  className="bg-white border border-warm-gray-200 rounded-2xl p-6 hover:border-crimson transition-all duration-500 group"
+                  style={{ transitionDelay: `${450 + i * 100}ms` }}
+                >
+                  <h4 className="font-serif text-4xl font-black text-crimson mb-2 group-hover:scale-110 transition-transform duration-300">
+                    <AnimatedCount
+                      value={metric.value}
+                      suffix={metric.suffix}
+                      isVisible={isVisible}
+                    />
+                  </h4>
+                  <p className="text-xs uppercase tracking-widest text-gray-500 font-semibold">
+                    {metric.label}
+                  </p>
+                </div>
+              </Card3D>
             ))}
           </div>
         </div>

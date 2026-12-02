@@ -37,6 +37,10 @@ const BottomToUpButton = () => {
   useEffect(() => {
     if (!buttonRef.current) return;
 
+    if (!wasVisible.current && !isVisible) {
+      gsap.set(buttonRef.current, { opacity: 0, y: 16, scale: 0.6 });
+    }
+
     if (isVisible && !wasVisible.current) {
       gsap.fromTo(
         buttonRef.current,
@@ -47,7 +51,7 @@ const BottomToUpButton = () => {
           scale: 1,
           duration: 0.5,
           ease: "back.out(1.7)",
-        }
+        },
       );
     } else if (!isVisible && wasVisible.current) {
       gsap.to(buttonRef.current, {
@@ -99,7 +103,7 @@ const BottomToUpButton = () => {
     <div
       ref={buttonRef}
       className="fixed bottom-6 right-6 z-40"
-      style={{ opacity: 0, pointerEvents: isVisible ? "auto" : "none" }}
+      style={{ pointerEvents: isVisible ? "auto" : "none" }}
     >
       <button
         onClick={scrollToTop}

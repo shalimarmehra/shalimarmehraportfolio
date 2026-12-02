@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
+import Card3D from "../Card3D";
 import {
   FaSearch,
   FaGithub,
@@ -229,24 +230,38 @@ const Projects = () => {
     setIsLoaded(true);
   }, []);
 
-  // Keyboard navigation for modal
+  // Keyboard navigation & scroll lock for modal
   useEffect(() => {
+    if (!selectedProjectModal) return;
+
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         setSelectedProjectModal(null);
       }
     };
-    if (selectedProjectModal) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "auto";
-    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selectedProjectModal]);
+
+  const scrollToContact = (e) => {
+    e.preventDefault();
+    const el = document.getElementById("contact");
+    if (el) {
+      const navOffset = document.getElementById("portfolio-toggle-container")
+        ? 124
+        : 76;
+      const offsetPosition =
+        el.getBoundingClientRect().top + window.scrollY - navOffset;
+      window.scrollTo({ top: Math.max(0, offsetPosition), behavior: "smooth" });
+    }
+  };
 
   // Filter logic
   const filteredProjects = PROJECTS.filter((project) => {
@@ -280,7 +295,7 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="py-24 bg-transparent relative overflow-hidden theme-transition"
+      className="py-24 bg-transparent relative overflow-hidden theme-transition scroll-mt-32"
     >
       {/* Large background watermark */}
       <div
@@ -450,19 +465,25 @@ const Projects = () => {
             {viewMode === "grid" && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
                 {filteredProjects.map((project, idx) => (
-                  <div
+                  <Card3D
                     key={project.id}
-                    className="group flex flex-col bg-white border border-warm-gray-200/80 rounded-2xl overflow-hidden hover:border-crimson/50 hover:shadow-xl transition-all duration-500 relative"
-                    style={{
-                      opacity: isLoaded ? 1 : 0,
-                      transform: isLoaded ? "translateY(0)" : "translateY(24px)",
-                      transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${
-                        idx * 80
-                      }ms, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${
-                        idx * 80
-                      }ms`,
-                    }}
+                    intensity={5}
+                    scale={1.012}
+                    glareColor="rgba(var(--accent-primary-rgb), 0.08)"
+                    className="rounded-2xl flex flex-col"
                   >
+                    <div
+                      className="group flex flex-col flex-1 bg-white border border-warm-gray-200/80 rounded-2xl overflow-hidden hover:border-crimson/50 hover:shadow-xl transition-all duration-500 relative"
+                      style={{
+                        opacity: isLoaded ? 1 : 0,
+                        transform: isLoaded ? "translateY(0)" : "translateY(24px)",
+                        transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${
+                          idx * 80
+                        }ms, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${
+                          idx * 80
+                        }ms`,
+                      }}
+                    >
                     {/* Featured Star Badge */}
                     {project.featured && (
                       <div className="absolute top-4 left-4 z-20 bg-ink/90 backdrop-blur-md text-amber-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-md">
@@ -505,7 +526,7 @@ const Projects = () => {
                           {project.title}
                         </h3>
                         <span className="text-xs font-mono font-bold text-gray-300 shrink-0">
-                          0{project.id}
+                          {String(project.id).padStart(2, "0")}
                         </span>
                       </div>
 
@@ -581,6 +602,7 @@ const Projects = () => {
                       </div>
                     </div>
                   </div>
+                  </Card3D>
                 ))}
               </div>
             )}
@@ -603,13 +625,14 @@ const Projects = () => {
                           src={project.image}
                           alt={project.title}
                           fill
+                          sizes="80px"
                           className="object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       </div>
                       <div>
                         <div className="flex items-center gap-3 mb-1">
                           <span className="text-xs font-mono font-bold text-crimson">
-                            0{project.id}
+                            {String(project.id).padStart(2, "0")}
                           </span>
                           <h3
                             onClick={() => setSelectedProjectModal(project)}
@@ -684,11 +707,17 @@ const Projects = () => {
             {/* VIEW MODE 3: FEATURED SHOWCASE VIEW */}
             {viewMode === "featured" && (
               <div className="flex flex-col gap-12">
-                {filteredProjects.map((project, idx) => (
-                  <div
+                {filteredProjects.map((project) => (
+                  <Card3D
                     key={project.id}
-                    className="bg-white border border-warm-gray-200 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 flex flex-col lg:flex-row"
+                    intensity={4}
+                    scale={1.008}
+                    glareColor="rgba(var(--accent-primary-rgb), 0.07)"
+                    className="rounded-3xl"
                   >
+                    <div
+                      className="bg-white border border-warm-gray-200 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 flex flex-col lg:flex-row"
+                    >
                     {/* Media Container */}
                     <div
                       className="lg:w-1/2 relative min-h-[280px] lg:min-h-[420px] bg-warm-gray-100 cursor-pointer group"
@@ -698,6 +727,7 @@ const Projects = () => {
                         src={project.image}
                         alt={project.title}
                         fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-ink/30 group-hover:bg-ink/10 transition-colors" />
@@ -716,7 +746,7 @@ const Projects = () => {
                       <div>
                         <div className="flex items-center justify-between mb-4">
                           <span className="text-xs font-mono font-bold text-crimson">
-                            FEATURED BUILD 0{project.id}
+                            FEATURED BUILD {String(project.id).padStart(2, "0")}
                           </span>
                           <span className="text-xs text-gray-400 font-mono">
                             {project.architecture}
@@ -785,6 +815,7 @@ const Projects = () => {
                       </div>
                     </div>
                   </div>
+                  </Card3D>
                 ))}
               </div>
             )}
@@ -832,6 +863,7 @@ const Projects = () => {
           <div className="relative z-10 shrink-0">
             <a
               href="#contact"
+              onClick={scrollToContact}
               className="px-7 py-3.5 bg-crimson hover:bg-crimson-dark text-white text-xs uppercase font-bold tracking-wider rounded-full shadow-lg transition-all duration-300 flex items-center gap-2 transform hover:-translate-y-0.5"
             >
               <span>Initiate Project</span>
@@ -843,7 +875,10 @@ const Projects = () => {
 
       {/* FULL PROJECT CASE STUDY MODAL */}
       {selectedProjectModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/70 backdrop-blur-md animate-fade-in overflow-y-auto">
+        <div
+          onClick={() => setSelectedProjectModal(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/70 backdrop-blur-md animate-fade-in overflow-y-auto"
+        >
           <div
             className="bg-white text-ink w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl relative my-8 border border-warm-gray-200 animate-scale-in max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
@@ -853,7 +888,7 @@ const Projects = () => {
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-crimson inline-block" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-gray-500">
-                  Project Case Study 0{selectedProjectModal.id}
+                  Project Case Study {String(selectedProjectModal.id).padStart(2, "0")}
                 </span>
               </div>
               <button
@@ -873,6 +908,7 @@ const Projects = () => {
                   src={selectedProjectModal.image}
                   alt={selectedProjectModal.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 768px"
                   className="object-cover"
                 />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">

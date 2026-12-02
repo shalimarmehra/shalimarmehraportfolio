@@ -27,7 +27,7 @@ const Playground = () => {
 
 .card:hover {
   transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 20px 30px -10px rgba(198,40,40,0.4);
+  box-shadow: 0 20px 30px -10px rgba(0,0,0,0.3);
 }
 
 .logo {
@@ -41,7 +41,7 @@ p { font-size: 0.875rem; opacity: 0.9; line-height: 1.5; margin-bottom: 1.5rem; 
 
 button {
   background: white;
-  color: #C62828;
+  color: var(--accent-primary, #C62828);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
@@ -53,14 +53,41 @@ button {
 button:hover { background: #f0f0f0; transform: scale(1.05); }`,
   );
 
+  const [accentPrimary, setAccentPrimary] = useState("#C62828");
   const [srcDoc, setSrcDoc] = useState("");
+
+  useEffect(() => {
+    const readAccent = () => {
+      const val = getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent-primary")
+        .trim();
+      setAccentPrimary(val || "#C62828");
+    };
+    readAccent();
+
+    const handleThemeChange = (e) => {
+      if (e.detail && e.detail.primary) {
+        setAccentPrimary(e.detail.primary);
+      } else {
+        readAccent();
+      }
+    };
+
+    window.addEventListener("portfolio-theme-change", handleThemeChange);
+    return () =>
+      window.removeEventListener("portfolio-theme-change", handleThemeChange);
+  }, []);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
       setSrcDoc(`
+        <!DOCTYPE html>
         <html>
           <head>
             <style>
+              :root {
+                --accent-primary: ${accentPrimary};
+              }
               body { 
                 margin: 0; 
                 padding: 1.5rem; 
@@ -69,6 +96,7 @@ button:hover { background: #f0f0f0; transform: scale(1.05); }`,
                 justify-content: center; 
                 min-height: 100vh; 
                 background: #FAF8F5; 
+                box-sizing: border-box;
               }
               ${cssCode}
             </style>
@@ -80,12 +108,12 @@ button:hover { background: #f0f0f0; transform: scale(1.05); }`,
       `);
     }, 250);
     return () => clearTimeout(timeout);
-  }, [htmlCode, cssCode]);
+  }, [htmlCode, cssCode, accentPrimary]);
 
   return (
     <section
       id="playground"
-      className="py-24 relative overflow-hidden bg-ink text-white"
+      className="py-24 relative overflow-hidden bg-ink text-white scroll-mt-32"
     >
       {/* Large section number */}
       <div
@@ -124,6 +152,7 @@ button:hover { background: #f0f0f0; transform: scale(1.05); }`,
               <textarea
                 value={htmlCode}
                 onChange={(e) => setHtmlCode(e.target.value)}
+                aria-label="HTML code editor"
                 className="flex-1 w-full bg-transparent text-rose-300 p-4 font-mono text-xs focus:outline-none resize-none leading-relaxed"
                 spellCheck="false"
                 data-cursor-text="EDIT"
@@ -140,6 +169,7 @@ button:hover { background: #f0f0f0; transform: scale(1.05); }`,
               <textarea
                 value={cssCode}
                 onChange={(e) => setCssCode(e.target.value)}
+                aria-label="CSS code editor"
                 className="flex-1 w-full bg-transparent text-sky-300 p-4 font-mono text-xs focus:outline-none resize-none leading-relaxed"
                 spellCheck="false"
                 data-cursor-text="EDIT"
@@ -161,15 +191,14 @@ button:hover { background: #f0f0f0; transform: scale(1.05); }`,
               </span>
             </div>
             <div
-              className="flex-1 w-full h-full relative"
+              className="flex-1 min-h-[340px] w-full h-full relative"
               data-cursor-text="OUTPUT"
             >
               <iframe
                 srcDoc={srcDoc}
                 title="Live Sandbox"
-                sandbox="allow-scripts allow-same-origin"
-                className="w-full h-full absolute inset-0 bg-transparent"
-                frameBorder="0"
+                sandbox="allow-scripts"
+                className="w-full h-full absolute inset-0 bg-transparent border-0"
               />
             </div>
           </div>

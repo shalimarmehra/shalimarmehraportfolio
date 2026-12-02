@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const PROFESSION_SECTIONS = [
   { id: "quick-bio", label: "Bio" },
@@ -16,20 +17,20 @@ const PROFESSION_SECTIONS = [
 ];
 
 const PASSION_SECTIONS = [
-  { id: "creative-overview", label: "Overview" },
+  { id: "creative-overview", label: "3D Atlas" },
   { id: "creative-videos", label: "Videos" },
   { id: "creative-gaming", label: "Gaming" },
-  { id: "creative-hobbies", label: "Travel" },
+  { id: "creative-hobbies", label: "Landscapes" },
   { id: "church-media", label: "Church Media" },
-  { id: "contact", label: "Contact" },
+  { id: "contact", label: "Connect" },
 ];
 
 const SectionNavigator = () => {
   const [active, setActive] = useState("");
   const [visible, setVisible] = useState(false);
   const [viewState, setViewState] = useState("profession");
+  const pathname = usePathname();
 
-  // Load view state and listen to changes
   useEffect(() => {
     const saved = localStorage.getItem("portfolioViewState");
     if (saved === "passion" || saved === "profession") {
@@ -49,38 +50,49 @@ const SectionNavigator = () => {
       window.removeEventListener("portfolio-view-change", handleViewChange);
   }, []);
 
-  const currentSections =
-    viewState === "passion" ? PASSION_SECTIONS : PROFESSION_SECTIONS;
+  const isPassion = viewState === "passion";
+  const currentSections = isPassion ? PASSION_SECTIONS : PROFESSION_SECTIONS;
 
   useEffect(() => {
-    // Show navigator after scrolling past hero
+    if (pathname !== "/") {
+      setVisible(false);
+      return;
+    }
+
     const handleScroll = () => {
       setVisible(window.scrollY > 300);
 
-      // Find the currently visible section
       const ids = currentSections.map((s) => s.id);
+      let found = "";
       for (let i = ids.length - 1; i >= 0; i--) {
         const el = document.getElementById(ids[i]);
         if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.5) {
-          setActive(ids[i]);
+          found = ids[i];
           break;
         }
       }
+      setActive(found);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    // Trigger scroll immediately to calculate active section on load or perspective shift
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [currentSections]);
+    const raf = requestAnimationFrame(handleScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [currentSections, pathname]);
+
+  if (pathname !== "/") return null;
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
-      const navHeight = 72;
+      const navOffset = document.getElementById("portfolio-toggle-container")
+        ? 118
+        : 76;
       const offsetPosition =
-        el.getBoundingClientRect().top + window.scrollY - navHeight;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+        el.getBoundingClientRect().top + window.scrollY - navOffset;
+      window.scrollTo({ top: Math.max(0, offsetPosition), behavior: "smooth" });
     }
   };
 
@@ -97,10 +109,17 @@ const SectionNavigator = () => {
           key={section.id}
           onClick={() => scrollTo(section.id)}
           title={section.label}
+          aria-label={`Jump to ${section.label}`}
           className="group relative flex items-center justify-end gap-2"
         >
           {/* Label tooltip */}
-          <span className="absolute right-6 text-[10px] font-bold uppercase tracking-widest text-ink bg-white border border-warm-gray-200 px-2.5 py-1 rounded-full shadow-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none">
+          <span
+            className={`absolute right-6 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none border ${
+              isPassion
+                ? "text-amber-200 bg-[#0D1A16] border-amber-500/30"
+                : "text-ink bg-white border-warm-gray-200"
+            }`}
+          >
             {section.label}
           </span>
 
@@ -108,13 +127,12 @@ const SectionNavigator = () => {
           <span
             className={`block rounded-full transition-all duration-300 ${
               active === section.id
-                ? viewState === "profession"
-                  ? "w-3 h-3 bg-crimson shadow-[0_0_8px_rgba(198,40,40,0.6)]"
-                  : "w-3 h-3 bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]"
-                : "w-1.5 h-1.5 bg-warm-gray-300 " +
-                  (viewState === "profession"
-                    ? "group-hover:bg-crimson/60 group-hover:scale-125"
-                    : "group-hover:bg-rose-500/60 group-hover:scale-125")
+                ? !isPassion
+                  ? "w-3 h-3 bg-crimson shadow-[0_0_8px_rgba(var(--accent-primary-rgb),0.6)]"
+                  : "w-3 h-3 bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.75)]"
+                : isPassion
+                  ? "w-1.5 h-1.5 bg-white/25 group-hover:bg-amber-400/70 group-hover:scale-125"
+                  : "w-1.5 h-1.5 bg-warm-gray-300 group-hover:bg-crimson/60 group-hover:scale-125"
             }`}
           />
         </button>

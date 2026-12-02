@@ -1,4 +1,16 @@
 /** @type {import('tailwindcss').Config} */
+const withOpacity =
+  (cssRgbVar) =>
+  ({ opacityVariable, opacityValue }) => {
+    if (opacityValue !== undefined) {
+      return `rgba(var(${cssRgbVar}), ${opacityValue})`;
+    }
+    if (opacityVariable !== undefined) {
+      return `rgba(var(${cssRgbVar}), var(${opacityVariable}, 1))`;
+    }
+    return `rgb(var(${cssRgbVar}))`;
+  };
+
 module.exports = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -15,9 +27,10 @@ module.exports = {
         foreground: "var(--foreground)",
         cream: "#FAF8F5",
         ivory: "#F5F0EB",
+        charcoal: "#2D2D2D",
         crimson: {
-          DEFAULT: "var(--accent-primary)",
-          dark: "var(--accent-secondary)",
+          DEFAULT: withOpacity("--accent-primary-rgb"),
+          dark: withOpacity("--accent-secondary-rgb"),
           light: "var(--accent-light)",
           50: "var(--accent-50)",
         },
@@ -37,6 +50,16 @@ module.exports = {
       fontFamily: {
         serif: ["Playfair Display", "Georgia", "Times New Roman", "serif"],
         sans: ["Plus Jakarta Sans", "-apple-system", "sans-serif"],
+      },
+      boxShadow: {
+        xs: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+        "2xs": "0 1px 1px 0 rgba(0, 0, 0, 0.04)",
+      },
+      dropShadow: {
+        xs: "0 1px 1px rgba(0, 0, 0, 0.08)",
+      },
+      backdropBlur: {
+        xs: "2px",
       },
       animation: {
         "reveal-up": "revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
