@@ -192,7 +192,7 @@ const PreLoader = ({ onComplete }) => {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-full h-[100dvh] bg-[#0A0A0C] z-[99999] overflow-hidden flex flex-col justify-between p-6 sm:p-10 select-none font-sans"
+      className="fixed inset-0 w-full h-[100dvh] bg-[#0A0A0C] z-[99999] overflow-hidden flex flex-col justify-between p-4 sm:p-8 select-none font-sans"
     >
       {/* Background Ambient Radial Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] sm:w-[700px] sm:h-[700px] bg-crimson/15 rounded-full blur-[140px] pointer-events-none" />
@@ -233,10 +233,10 @@ const PreLoader = ({ onComplete }) => {
       </div>
 
       {/* CENTERPIECE - Luxury Glassmorphic Card */}
-      <div className="relative z-10 flex-1 flex items-center justify-center py-6">
+      <div className="relative z-10 flex-1 flex items-center justify-center py-4">
         <div
           ref={cardRef}
-          className="w-full max-w-xl bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-[0_20px_80px_rgba(0,0,0,0.7)] flex flex-col items-center justify-between min-h-[320px] sm:min-h-[380px] relative overflow-hidden"
+          className="w-[90%] max-w-xl bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-[0_20px_80px_rgba(0,0,0,0.7)] flex flex-col items-center justify-between min-h-[260px] sm:min-h-[340px] relative overflow-hidden"
         >
           {/* Subtle Inner Glow Line */}
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
@@ -251,13 +251,13 @@ const PreLoader = ({ onComplete }) => {
           <div className="preloader-content-elem flex-1 flex flex-col items-center justify-center my-6">
             <h1
               ref={greetingRef}
-              className="font-serif text-5xl sm:text-7xl font-bold tracking-tight text-white text-center drop-shadow-lg min-h-[85px] sm:min-h-[110px] flex items-center justify-center transition-all"
+              className="font-serif text-3xl xs:text-4xl sm:text-6xl font-bold tracking-tight text-white text-center drop-shadow-lg min-h-[56px] sm:min-h-[96px] flex items-center justify-center transition-all"
             >
               Hello
             </h1>
 
             {/* Language & Script Badge */}
-            <div className="mt-4 px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-white/70 shadow-inner">
+            <div className="mt-3 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[9px] sm:text-xs font-mono uppercase tracking-[0.18em] text-white/70 shadow-inner text-center">
               <span ref={badgeRef}>[ EN ] • English — Latin</span>
             </div>
           </div>

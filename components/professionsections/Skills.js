@@ -260,32 +260,39 @@ const Skills = () => {
     <section
       ref={sectionRef}
       id="skills"
-      className="py-24 relative overflow-hidden scroll-mt-32"
+      className="py-14 sm:py-16 lg:py-20 relative overflow-x-clip scroll-mt-32"
     >
-      {/* Large section number (updated to 05) */}
-      <div
-        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-warm-gray-300 pointer-events-none select-none z-0"
-        data-speed="-0.15"
-      >
-        05
-      </div>
+      <div className="w-[90%] mx-auto relative">
+        {/* Large section number */}
+        <div
+          aria-hidden="true"
+          className="scroll-watermark absolute -top-5 sm:-top-8 -left-3 sm:-left-7 font-serif font-light text-[72px] xs:text-[90px] sm:text-[124px] md:text-[148px] leading-none text-warm-gray-300/55 pointer-events-none select-none z-0"
+          data-speed="-0.15"
+        >
+          05
+        </div>
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <div className="relative z-10">
         {/* Section Header */}
-        <div className="mb-16 text-center md:text-left relative z-10">
-          <span className="cross-marker mb-4 block text-crimson" aria-hidden="true" />
-          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
+        <div className="mb-10 sm:mb-12 text-left relative z-10">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="w-8 h-[2px] bg-crimson inline-block" />
+            <span className="text-crimson text-[10px] sm:text-xs font-mono tracking-widest uppercase font-bold">
+              Capabilities &amp; Stack
+            </span>
+          </div>
+          <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold text-ink tracking-tight">
             Technical Expertise
           </h2>
-          <p className="text-gray-500 mt-3 text-sm sm:text-base max-w-xl font-sans">
+          <p className="text-gray-500 mt-2.5 text-xs sm:text-sm md:text-[15px] max-w-xl font-sans">
             A comprehensive overview of my technical stack, system tools, and
             development frameworks.
           </p>
-          <div className="editorial-divider mt-6 w-16 h-px bg-warm-gray-300" />
+          <div className="editorial-divider mt-5 w-16 h-px bg-warm-gray-300" />
         </div>
 
         {/* Skills Cards Grid — each with 3D depth & animated progress bars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 mb-16 relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 mb-10 sm:mb-12 relative z-10">
           {skillGroups.map((group, groupIdx) => (
             <Card3D
               key={group.title}
@@ -298,7 +305,7 @@ const Skills = () => {
               }`}
             >
               <div
-                className="h-full bg-white border border-warm-gray-200 rounded-2xl p-6 hover:border-crimson hover:shadow-lg transition-all duration-500"
+                className="h-full bg-white border border-warm-gray-200 rounded-2xl p-4 sm:p-5 hover:border-crimson hover:shadow-lg transition-all duration-500"
                 style={{ transitionDelay: `${groupIdx * 120}ms` }}
               >
                 {/* Group header with coloured accent */}
@@ -329,8 +336,8 @@ const Skills = () => {
         </div>
 
         {/* Highlight Metrics */}
-        <div className="border-t border-warm-gray-200 pt-12 relative z-10">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+        <div className="border-t border-warm-gray-200 pt-8 sm:pt-10 relative z-10">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 text-center">
             {[
               { value: "3", suffix: "+", label: "Years Experience" },
               { value: "10", suffix: "+", label: "Deliveries" },
@@ -346,17 +353,17 @@ const Skills = () => {
                 }`}
               >
                 <div
-                  className="bg-white border border-warm-gray-200 rounded-2xl p-6 hover:border-crimson transition-all duration-500 group"
+                  className="bg-white border border-warm-gray-200 rounded-2xl p-4 sm:p-5 hover:border-crimson transition-all duration-500 group"
                   style={{ transitionDelay: `${450 + i * 100}ms` }}
                 >
-                  <h4 className="font-serif text-4xl font-black text-crimson mb-2 group-hover:scale-110 transition-transform duration-300">
+                  <h4 className="font-serif text-2xl xs:text-3xl sm:text-4xl font-black text-crimson mb-1 group-hover:scale-110 transition-transform duration-300">
                     <AnimatedCount
                       value={metric.value}
                       suffix={metric.suffix}
                       isVisible={isVisible}
                     />
                   </h4>
-                  <p className="text-xs uppercase tracking-widest text-gray-500 font-semibold">
+                  <p className="text-[10px] sm:text-xs uppercase tracking-widest text-gray-500 font-semibold">
                     {metric.label}
                   </p>
                 </div>
@@ -376,6 +383,7 @@ const Skills = () => {
             &quot;SQL&quot;]
           </p>
           <p>&#125;;</p>
+        </div>
         </div>
       </div>
     </section>

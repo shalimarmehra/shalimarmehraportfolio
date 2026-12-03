@@ -113,26 +113,26 @@ button:hover { background: #f0f0f0; transform: scale(1.05); }`,
   return (
     <section
       id="playground"
-      className="py-24 relative overflow-hidden bg-ink text-white scroll-mt-32"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-ink text-white scroll-mt-32"
     >
       {/* Large section number */}
       <div
-        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-white/5 pointer-events-none select-none z-0"
+        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-10 font-serif font-light text-[68px] xs:text-[88px] sm:text-[120px] md:text-[150px] leading-none text-white/5 pointer-events-none select-none z-0"
         data-speed="-0.15"
       >
         08
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="w-[90%] mx-auto relative z-10">
         {/* Title Block */}
-        <div className="mb-12 text-center md:text-left relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-bold tracking-widest uppercase mb-4 text-warm-gray-200 border border-white/10">
+        <div className="mb-8 sm:mb-10 text-center md:text-left relative z-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-3 text-warm-gray-200 border border-white/10">
             <FaCode className="text-crimson" /> Sandbox Mode
           </div>
-          <h2 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white mb-4">
+          <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white mb-3">
             Live Code Playground
           </h2>
-          <p className="text-gray-400 text-sm sm:text-base max-w-xl font-sans">
+          <p className="text-gray-400 text-xs sm:text-sm md:text-[15px] max-w-xl font-sans">
             A real-time IDE built directly into my portfolio. Edit the HTML and
             CSS below to see your changes render instantly.
           </p>

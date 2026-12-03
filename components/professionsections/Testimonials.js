@@ -97,29 +97,29 @@ const testimonials = [
 
 const TestimonialCard = ({ testimonial, visible, delay }) => (
   <div
-    className={`bg-white border border-warm-gray-200 rounded-3xl p-8 hover:border-crimson hover:shadow-xl transition-all duration-700 group flex flex-col justify-between ${
+    className={`bg-white border border-warm-gray-200 rounded-3xl p-5 sm:p-6 hover:border-crimson hover:shadow-xl transition-all duration-700 group flex flex-col justify-between ${
       visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
     }`}
     style={{ transitionDelay: `${delay}ms` }}
   >
     {/* Quote icon */}
     <div>
-      <div className="flex items-start justify-between mb-6">
-        <FaQuoteLeft className="text-crimson/20 text-4xl" />
-        <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-cream border border-warm-gray-200 rounded-full text-gray-400">
+      <div className="flex items-start justify-between mb-4">
+        <FaQuoteLeft className="text-crimson/20 text-3xl sm:text-4xl" />
+        <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 bg-cream border border-warm-gray-200 rounded-full text-gray-400">
           {testimonial.tag}
         </span>
       </div>
 
       {/* Star Rating */}
-      <div className="flex gap-0.5 mb-4">
+      <div className="flex gap-0.5 mb-3">
         {Array.from({ length: testimonial.rating }).map((_, i) => (
           <FaStar key={i} className="text-amber-400 text-xs" />
         ))}
       </div>
 
       {/* Quote text */}
-      <p className="text-gray-600 text-sm leading-relaxed font-sans mb-8">
+      <p className="text-gray-600 text-xs sm:text-sm leading-relaxed font-sans mb-6">
         &ldquo;{testimonial.quote}&rdquo;
       </p>
     </div>
@@ -184,36 +184,36 @@ const Testimonials = () => {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="py-24 relative overflow-hidden bg-cream scroll-mt-32"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-cream scroll-mt-32"
     >
       {/* Watermark — between Pinterest (06) and Playground (07) this is 06.5 so use subtle star */}
       <div
-        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-warm-gray-300 pointer-events-none select-none z-0"
+        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-10 font-serif font-light text-[68px] xs:text-[88px] sm:text-[120px] md:text-[150px] leading-none text-warm-gray-300 pointer-events-none select-none z-0"
         data-speed="-0.15"
       >
         07
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="w-[90%] mx-auto relative z-10">
         {/* Section Header */}
         <div
-          className={`mb-16 text-center md:text-left transition-all duration-700 ${
+          className={`mb-10 sm:mb-12 text-center md:text-left transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="cross-marker mb-4 block text-crimson" aria-hidden="true" />
-          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
+          <span className="cross-marker mb-3 block text-crimson" aria-hidden="true" />
+          <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold text-ink tracking-tight">
             Client Testimonials
           </h2>
-          <p className="text-gray-500 mt-3 text-sm sm:text-base max-w-xl font-sans">
+          <p className="text-gray-500 mt-2.5 text-xs sm:text-sm md:text-[15px] max-w-xl font-sans">
             What clients and collaborators say about working with me and the
             quality of work I deliver.
           </p>
-          <div className="editorial-divider mt-6 w-16 h-px bg-warm-gray-300" />
+          <div className="editorial-divider mt-5 w-16 h-px bg-warm-gray-300" />
         </div>
 
         {/* Testimonials Grid — Show only 4 initially */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {testimonials.slice(0, 4).map((t, i) => (
             <TestimonialCard
               key={t.id}
@@ -225,10 +225,10 @@ const Testimonials = () => {
         </div>
 
         {/* View All Button */}
-        <div className="flex justify-center mt-12">
+        <div className="flex justify-center mt-8 sm:mt-10">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="group px-8 py-3.5 bg-white border border-warm-gray-200 hover:border-crimson rounded-full text-sm font-serif font-bold text-ink hover:text-crimson transition-all duration-300 shadow-md hover:shadow-lg active:scale-95 flex items-center gap-2"
+            className="group px-6 py-3 sm:px-8 sm:py-3.5 bg-white border border-warm-gray-200 hover:border-crimson rounded-full text-xs sm:text-sm font-serif font-bold text-ink hover:text-crimson transition-all duration-300 shadow-md hover:shadow-lg active:scale-95 flex items-center gap-2"
           >
             <span>View All Testimonials</span>
             <span className="text-crimson transition-transform duration-300 group-hover:translate-x-1">
@@ -239,7 +239,7 @@ const Testimonials = () => {
 
         {/* Trust Badges */}
         <div
-          className={`mt-16 flex flex-wrap items-center justify-center gap-6 transition-all duration-700 delay-700 ${
+          className={`mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 transition-all duration-700 delay-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
@@ -251,12 +251,12 @@ const Testimonials = () => {
           ].map((badge) => (
             <div
               key={badge.label}
-              className="text-center px-8 py-4 bg-white border border-warm-gray-200 rounded-2xl hover:border-crimson transition-colors group"
+              className="text-center px-4 py-3.5 sm:px-6 sm:py-4 bg-white border border-warm-gray-200 rounded-2xl hover:border-crimson transition-colors group"
             >
-              <p className="font-serif text-3xl font-black text-crimson group-hover:scale-110 transition-transform">
+              <p className="font-serif text-2xl sm:text-3xl font-black text-crimson group-hover:scale-110 transition-transform">
                 {badge.label}
               </p>
-              <p className="text-[10px] uppercase tracking-widest text-gray-400 font-semibold mt-1">
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-400 font-semibold mt-1">
                 {badge.sub}
               </p>
             </div>
@@ -271,7 +271,7 @@ const Testimonials = () => {
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="relative max-w-4xl w-full bg-cream border border-warm-gray-200 rounded-3xl p-6 md:p-10 shadow-2xl flex flex-col max-h-[85vh] animate-reveal-up"
+            className="relative w-[90%] max-w-4xl bg-cream border border-warm-gray-200 rounded-3xl p-5 md:p-8 shadow-2xl flex flex-col max-h-[85vh] animate-reveal-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Cut Button on Top Right */}

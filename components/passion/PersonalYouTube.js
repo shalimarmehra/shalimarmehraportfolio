@@ -67,28 +67,28 @@ const PersonalYouTube = () => {
     <div
       ref={sectionRef}
       id="personal-youtube"
-      className="py-12 px-6 sm:px-10 bg-[#0E1A16]/90 border border-white/10 rounded-3xl relative overflow-hidden shadow-2xl my-8 text-left backdrop-blur-xl"
+      className="py-8 px-5 sm:py-10 sm:px-8 bg-[#0E1A16]/90 border border-white/10 rounded-3xl relative overflow-hidden shadow-2xl my-6 text-left backdrop-blur-xl"
     >
       {/* Subtle background print glow */}
       <div className="absolute -top-32 -left-32 w-[400px] h-[400px] rounded-full bg-amber-500/10 blur-[120px] pointer-events-none" />
 
       {/* Watermark */}
-      <div className="absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-white/[0.03] pointer-events-none select-none z-0">
+      <div className="absolute top-2 left-4 lg:top-4 lg:left-10 font-serif font-light text-[68px] xs:text-[88px] sm:text-[120px] md:text-[150px] leading-none text-white/[0.03] pointer-events-none select-none z-0">
         ▶
       </div>
 
       <div className="relative z-10 w-full">
         {/* Header */}
-        <div className="personal-yt-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="personal-yt-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-500/10 border border-amber-500/25 rounded-full text-[11px] font-bold uppercase tracking-widest text-amber-300 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/25 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-amber-300 mb-3">
               <FaYoutube className="text-sm text-rose-500" />
               Personal Channel · Shalimar Mehra
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
+            <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-tight">
               My Personal Channel
             </h2>
-            <p className="text-stone-300 mt-3 font-sans text-sm sm:text-base max-w-xl">
+            <p className="text-stone-300 mt-2.5 font-sans text-xs sm:text-sm md:text-[15px] max-w-xl">
               Travel vlogs, life stories, workspace tours, and field
               perspectives. A genuine look at the explorer behind the code.
             </p>

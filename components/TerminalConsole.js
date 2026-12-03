@@ -303,11 +303,11 @@ const TerminalConsole = () => {
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="terminal-toggle-btn fixed bottom-24 right-6 z-40 flex items-center justify-center w-12 h-12 rounded-full bg-white border border-warm-gray-200 hover:border-crimson text-gray-500 hover:text-crimson shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 active:scale-95 group"
+        className="terminal-toggle-btn fixed bottom-16 right-4 sm:bottom-24 sm:right-6 z-40 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-warm-gray-200 hover:border-crimson text-gray-500 hover:text-crimson shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 active:scale-95 group"
         aria-label="Toggle Developer Terminal"
         data-cursor-text="CLI"
       >
-        <FaTerminal className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
+        <FaTerminal className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:scale-110" />
       </button>
 
       {/* Backdrop overlay */}

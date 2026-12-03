@@ -94,26 +94,28 @@ const ContactForm = ({
   return (
     <section
       id="contact"
-      className="py-24 bg-transparent relative overflow-hidden scroll-mt-32"
+      className="py-14 sm:py-16 lg:py-20 bg-transparent relative overflow-x-clip scroll-mt-32"
     >
-      {/* Large section number */}
-      {sectionNumber && (
-        <div
-          className={`scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none pointer-events-none select-none z-0 ${
-            isPassion ? "text-white/[0.04]" : "text-warm-gray-300"
-          }`}
-          data-speed="-0.15"
-        >
-          {sectionNumber}
-        </div>
-      )}
+      <div className="w-[90%] mx-auto relative">
+        {/* Large section number */}
+        {sectionNumber && (
+          <div
+            aria-hidden="true"
+            className={`scroll-watermark absolute -top-5 sm:-top-8 -left-3 sm:-left-7 font-serif font-light text-[72px] xs:text-[90px] sm:text-[124px] md:text-[148px] leading-none pointer-events-none select-none z-0 ${
+              isPassion ? "text-white/[0.08]" : "text-warm-gray-300/55"
+            }`}
+            data-speed="-0.15"
+          >
+            {sectionNumber}
+          </div>
+        )}
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="relative z-10">
         {/* Animated Toast Notification */}
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-3 px-6 py-4 rounded-full shadow-2xl transition-all duration-500 ease-out border ${
+          className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] w-[90%] max-w-md flex items-center justify-center gap-2.5 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full shadow-2xl transition-all duration-500 ease-out border ${
             isPassion
               ? "bg-[#0D1A16] text-white border-amber-500/30"
               : "bg-ink text-white border-white/10"
@@ -124,41 +126,56 @@ const ContactForm = ({
           }`}
         >
           {toast.type === "error" ? (
-            <IoMdAlert className="text-rose-400 text-xl shrink-0" />
+            <IoMdAlert className="text-rose-400 text-lg sm:text-xl shrink-0" />
           ) : (
-            <IoMdCheckmarkCircleOutline className="text-emerald-400 text-xl shrink-0" />
+            <IoMdCheckmarkCircleOutline className="text-emerald-400 text-lg sm:text-xl shrink-0" />
           )}
-          <span className="text-sm font-semibold tracking-wide whitespace-nowrap">
+          <span className="text-xs sm:text-sm font-semibold tracking-wide text-center">
             {toast.message}
           </span>
         </div>
 
+        {/* Top Editorial Header (always anchored right over the sequence watermark) */}
+        <div className="mb-7 sm:mb-9">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span
+              className={`w-7 h-[2px] inline-block ${
+                isPassion ? "bg-amber-400" : "bg-crimson"
+              }`}
+            />
+            <span
+              className={`text-[10px] sm:text-xs font-mono tracking-widest uppercase font-bold ${
+                isPassion ? "text-amber-400" : "text-crimson"
+              }`}
+            >
+              {isPassion ? "Field Dispatch" : "Direct Inquiry"}
+            </span>
+          </div>
+          <h2
+            className={`font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight mb-2 ${
+              isPassion ? "text-white" : "text-ink"
+            }`}
+          >
+            {isPassion ? "Send a Field Signal" : "Let's Connect"}
+          </h2>
+          <p
+            className={`font-sans text-xs sm:text-sm md:text-[15px] leading-relaxed max-w-2xl ${
+              isPassion ? "text-stone-300" : "text-gray-500"
+            }`}
+          >
+            {isPassion
+              ? "Looking to collaborate on a travel film, photography expedition, or creative media project—or just want to swap trail stories? Drop a note below."
+              : "Whether you have an upcoming project, want to hire me, or just want to chat about new technologies, feel free to reach out."}
+          </p>
+        </div>
+
         {/* Layout Grid */}
-        <div className="flex flex-col lg:flex-row items-stretch gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-12">
           {/* Column 1: Contact details */}
           <div className="flex-1 flex flex-col justify-between order-2 lg:order-1">
-            <div className="space-y-6">
-              <div>
-                <h2
-                  className={`font-serif text-4xl sm:text-5xl font-bold tracking-tight mb-4 ${
-                    isPassion ? "text-white" : "text-ink"
-                  }`}
-                >
-                  {isPassion ? "Send a Field Signal" : "Let's Connect"}
-                </h2>
-                <p
-                  className={`font-sans text-sm sm:text-base leading-relaxed text-justify max-w-lg ${
-                    isPassion ? "text-stone-300" : "text-gray-500"
-                  }`}
-                >
-                  {isPassion
-                    ? "Looking to collaborate on a travel film, photography expedition, creative media project, or just want to swap stories? Drop a note below."
-                    : "Whether you have an upcoming project, want to hire me, or just want to chat about new technologies, feel free to reach out. I would love to hear from you."}
-                </p>
-              </div>
-
+            <div className="space-y-5">
               {/* Detail Cards */}
-              <div className="space-y-4 pt-4">
+              <div className="space-y-4">
                 {/* Location */}
                 <div
                   className={`flex items-center gap-4 p-4 rounded-2xl border transition-colors group ${
@@ -328,7 +345,7 @@ const ContactForm = ({
           {/* Column 2: The Contact Form */}
           <div className="flex-1 order-1 lg:order-2">
             <div
-              className={`backdrop-blur-xl p-6 sm:p-8 rounded-3xl border relative overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-500 group/form ${
+              className={`backdrop-blur-xl p-5 sm:p-7 rounded-3xl border relative overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-500 group/form ${
                 isPassion
                   ? "bg-[#0E1A16]/90 border-white/10"
                   : "bg-white/80 border-warm-gray-200"
@@ -448,6 +465,7 @@ const ContactForm = ({
               </form>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

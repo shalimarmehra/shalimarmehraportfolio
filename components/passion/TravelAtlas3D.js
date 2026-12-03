@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FaCompass, FaMapMarkerAlt, FaMountain } from "react-icons/fa";
 
 const DESTINATIONS = [
@@ -117,7 +117,7 @@ const TravelAtlas3D = () => {
   const selected =
     DESTINATIONS.find((d) => d.id === selectedId) || DESTINATIONS[0];
 
-  const focusDestination = (dest) => {
+  const focusDestination = useCallback((dest) => {
     setSelectedId(dest.id);
     const lngRad = (dest.lng * Math.PI) / 180;
     const latRad = (dest.lat * Math.PI) / 180;
@@ -125,7 +125,26 @@ const TravelAtlas3D = () => {
       yaw: -lngRad,
       pitch: Math.max(-0.8, Math.min(0.8, latRad * 0.85)),
     };
-  };
+  }, []);
+
+  useEffect(() => {
+    const handleFocusDestination = (e) => {
+      const targetId = e.detail;
+      if (!targetId) return;
+      const found = DESTINATIONS.find(
+        (d) =>
+          d.id === targetId ||
+          d.name.toLowerCase() === String(targetId).toLowerCase()
+      );
+      if (found) focusDestination(found);
+    };
+    window.addEventListener("focus-atlas-destination", handleFocusDestination);
+    return () =>
+      window.removeEventListener(
+        "focus-atlas-destination",
+        handleFocusDestination
+      );
+  }, [focusDestination]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -377,7 +396,7 @@ const TravelAtlas3D = () => {
   };
 
   return (
-    <div className="w-full rounded-3xl bg-[#0D1815]/90 border border-emerald-500/20 p-5 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl relative overflow-hidden">
+    <div className="w-full rounded-3xl bg-[#0D1815]/90 border border-emerald-500/20 p-4 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl relative overflow-hidden">
       {/* Subtle Compass Grid */}
       <div
         aria-hidden="true"
@@ -405,22 +424,22 @@ const TravelAtlas3D = () => {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
-            className="w-full h-[280px] sm:h-[320px] cursor-grab active:cursor-grabbing touch-none select-none relative"
+            className="w-full h-[230px] xs:h-[260px] sm:h-[310px] cursor-grab active:cursor-grabbing touch-none select-none relative"
           >
             <canvas ref={canvasRef} className="w-full h-full block" />
           </div>
         </div>
 
         {/* Destination Pins & Field Telemetry */}
-        <div className="lg:col-span-6 space-y-5 text-left">
+        <div className="lg:col-span-6 space-y-4 text-left">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-amber-400 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-3">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-amber-400 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-2.5">
               <FaMapMarkerAlt /> Field Log · Waypoints
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Destinations & Trail Notes
+            <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight">
+              Destinations &amp; Trail Notes
             </h3>
-            <p className="text-stone-400 text-xs sm:text-sm mt-1.5 font-sans">
+            <p className="text-stone-400 text-xs sm:text-sm mt-1 font-sans">
               Select a pin to lock coordinates on the 3D globe and view expedition notes.
             </p>
           </div>

@@ -249,7 +249,7 @@ const Hero = () => {
       ref={heroRef}
       onMouseMove={handleHeroMouseMove}
       id="quick-bio"
-      className="relative min-h-[calc(100vh-80px)] bg-transparent overflow-hidden pt-8 sm:pt-12 pb-16 perspective-1200 scroll-mt-32"
+      className="relative bg-transparent overflow-x-clip pt-10 sm:pt-14 pb-10 sm:pb-14 perspective-1200 scroll-mt-32"
     >
       {/* Interactive spotlight glow */}
       <div
@@ -294,66 +294,40 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Large section number */}
-      <div
-        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-warm-gray-300 pointer-events-none select-none z-0"
-        data-speed="-0.15"
-      >
-        01
-      </div>
-
-      {/* Animated Gradient Orbs */}
-      <div
-        className="absolute -top-20 -right-20 w-[500px] h-[500px] rounded-full pointer-events-none z-0"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(var(--accent-primary-rgb),0.08) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="absolute bottom-0 -left-20 w-[400px] h-[400px] rounded-full pointer-events-none z-0"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(var(--accent-primary-rgb),0.05) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Cross markers */}
-      <span
-        aria-hidden="true"
-        className="cross-marker absolute top-24 right-16 text-warm-gray-300 select-none pointer-events-none hidden lg:inline-flex"
-      />
-      <span
-        aria-hidden="true"
-        className="cross-marker absolute bottom-40 left-12 text-warm-gray-300 select-none pointer-events-none hidden lg:inline-flex"
-      />
-
-      <div className="max-w-6xl mx-auto px-6 lg:px-10 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="w-[90%] mx-auto relative">
+        {/* Large section number */}
+        <div
+          aria-hidden="true"
+          className="scroll-watermark absolute -top-5 sm:-top-8 -left-3 sm:-left-7 font-serif font-light text-[72px] xs:text-[90px] sm:text-[124px] md:text-[148px] leading-none text-warm-gray-300/55 pointer-events-none select-none z-0"
+          data-speed="-0.15"
+        >
+          01
+        </div>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* LEFT COLUMN: Editorial Hero Content */}
           <div className="lg:col-span-7 flex flex-col text-left">
             {/* Available + Pursuing AI badges */}
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <div className="hero-badge inline-flex items-center gap-2 border border-warm-gray-200 rounded-full px-3 py-1.5 text-xs font-semibold text-gray-500 tracking-wide bg-white/70 backdrop-blur-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <div className="hero-badge inline-flex items-center gap-1.5 border border-warm-gray-200 rounded-full px-2.5 py-1 text-[10px] sm:text-xs font-semibold text-gray-500 tracking-wide bg-white/70 backdrop-blur-sm">
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
                 <span>Available for Hire</span>
               </div>
 
-              <div className="hero-badge inline-flex items-center gap-2 border border-violet-200 rounded-full px-3 py-1.5 text-xs font-semibold text-violet-600 tracking-wide bg-violet-50/70 backdrop-blur-sm">
-                <span className="text-sm">📚</span>
+              <div className="hero-badge inline-flex items-center gap-1.5 border border-violet-200 rounded-full px-2.5 py-1 text-[10px] sm:text-xs font-semibold text-violet-600 tracking-wide bg-violet-50/70 backdrop-blur-sm">
+                <span className="text-xs sm:text-sm">📚</span>
                 <span>Pursuing AI / ML</span>
               </div>
             </div>
 
             {/* Animated Role Ticker */}
-            <div className="hero-badge flex items-center gap-3 mb-5">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <div className="hero-badge flex items-center gap-2.5 mb-3 sm:mb-4">
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
                 I am a
               </span>
-              <div className="overflow-hidden h-6 relative">
+              <div className="overflow-hidden h-5 sm:h-6 relative">
                 <span
                   key={roleIndex}
-                  className="inline-block text-crimson font-bold text-sm animate-slide-left tracking-wide"
+                  className="inline-block text-crimson font-bold text-xs sm:text-sm animate-slide-left tracking-wide"
                 >
                   {ROLES[roleIndex]}
                 </span>
@@ -361,20 +335,20 @@ const Hero = () => {
             </div>
 
             {/* Editorial headline */}
-            <h1 className="mb-6 perspective-1000">
-              <span className="block font-serif text-4xl xs:text-5xl sm:text-6xl xl:text-[74px] font-black text-ink tracking-tight leading-[0.95]">
+            <h1 className="mb-4 sm:mb-5 perspective-1000">
+              <span className="block font-serif text-[30px] xs:text-[38px] sm:text-5xl lg:text-6xl xl:text-[68px] font-black text-ink tracking-tight leading-[0.96]">
                 {splitText("FULL-STACK")}
               </span>
-              <span className="block font-serif text-4xl xs:text-5xl sm:text-6xl xl:text-[74px] font-black text-ink tracking-tight leading-[0.95] mt-1">
+              <span className="block font-serif text-[30px] xs:text-[38px] sm:text-5xl lg:text-6xl xl:text-[68px] font-black text-ink tracking-tight leading-[0.96] mt-1">
                 {splitText("DEVELOPER")}
               </span>
-              <span className="block font-serif text-4xl xs:text-5xl sm:text-6xl xl:text-[74px] font-black italic text-crimson tracking-tight leading-[0.95] mt-1">
+              <span className="block font-serif text-[30px] xs:text-[38px] sm:text-5xl lg:text-6xl xl:text-[68px] font-black italic text-crimson tracking-tight leading-[0.96] mt-1">
                 {splitText("& AI EXPLORER")}
               </span>
             </h1>
 
             {/* Description */}
-            <p className="hero-desc font-sans text-gray-600 text-sm sm:text-base leading-relaxed mb-8 max-w-2xl bg-white/65 backdrop-blur-md p-5 rounded-2xl border border-warm-gray-200/70 shadow-xs">
+            <p className="hero-desc font-sans text-gray-600 text-xs sm:text-sm md:text-[15px] leading-relaxed mb-6 max-w-2xl bg-white/65 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-warm-gray-200/70 shadow-xs">
               I am a full-stack developer with a Bachelor&apos;s in Computer
               Applications, currently pursuing AI and furthering my studies. I
               craft high-performance, modern web applications from concept to
@@ -388,13 +362,13 @@ const Hero = () => {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 mb-10">
+            <div className="flex flex-wrap gap-3 mb-7">
               <button
                 ref={btnRef}
                 onMouseMove={handleBtnMouseMove}
                 onMouseLeave={handleBtnMouseLeave}
                 onClick={() => handleScrollTo("projects")}
-                className="hero-cta px-8 py-4 bg-crimson text-white text-sm font-bold rounded-full transition-shadow duration-300 shadow-[0_4px_14px_0_rgba(var(--accent-primary-rgb),0.39)] hover:shadow-[0_6px_20px_rgba(var(--accent-primary-rgb),0.23)] hover:bg-crimson/90 relative"
+                className="hero-cta px-5 py-2.5 sm:px-7 sm:py-3.5 bg-crimson text-white text-xs sm:text-sm font-bold rounded-full transition-shadow duration-300 shadow-[0_4px_14px_0_rgba(var(--accent-primary-rgb),0.39)] hover:shadow-[0_6px_20px_rgba(var(--accent-primary-rgb),0.23)] hover:bg-crimson/90 relative"
                 data-cursor-text="EXPLORE"
               >
                 <span
@@ -406,7 +380,7 @@ const Hero = () => {
               </button>
               <button
                 onClick={() => handleScrollTo("about")}
-                className="hero-cta px-8 py-4 border border-ink text-ink text-sm font-semibold rounded-full hover:bg-ink hover:text-white transition-all duration-300 active:scale-95 bg-white/50 backdrop-blur-sm"
+                className="hero-cta px-5 py-2.5 sm:px-7 sm:py-3.5 border border-ink text-ink text-xs sm:text-sm font-semibold rounded-full hover:bg-ink hover:text-white transition-all duration-300 active:scale-95 bg-white/50 backdrop-blur-sm"
                 data-cursor-text="ABOUT"
               >
                 More About Me
@@ -465,7 +439,7 @@ const Hero = () => {
               ref={stageRef}
               onMouseMove={handleStageMouseMove}
               onMouseLeave={handleStageMouseLeave}
-              className="relative w-full max-w-[380px] sm:max-w-[400px] perspective-1200 py-4"
+              className="relative w-full max-w-[290px] xs:max-w-[330px] sm:max-w-[360px] lg:max-w-[390px] perspective-1200 py-3"
             >
               <div
                 className="relative preserve-3d transition-transform duration-300 ease-out"
@@ -541,31 +515,31 @@ const Hero = () => {
         </div>
 
         {/* ─── Bottom 3D Stats Row ─── */}
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 relative z-10">
+        <div className="mt-10 sm:mt-14 grid grid-cols-3 gap-2.5 sm:gap-5 relative z-10">
           <Card3D
             intensity={7}
             glareColor="rgba(var(--accent-primary-rgb), 0.08)"
-            className="hero-stat rounded-2xl"
+            className="hero-stat rounded-2xl h-full"
           >
-            <div className="border border-warm-gray-200 hover:border-crimson p-6 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
-              <p className="font-serif text-4xl font-bold text-crimson mb-1 group-hover:scale-110 transition-transform">
+            <div className="h-full border border-warm-gray-200 hover:border-crimson p-3.5 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
+              <p className="font-serif text-xl xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
                 <HeroAnimatedCount value="3" suffix="+" />
               </p>
-              <p className="text-xs uppercase tracking-widest text-gray-500 font-medium">
-                Years Experience
+              <p className="text-[9px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
+                Years Exp
               </p>
             </div>
           </Card3D>
           <Card3D
             intensity={7}
             glareColor="rgba(var(--accent-primary-rgb), 0.08)"
-            className="hero-stat rounded-2xl"
+            className="hero-stat rounded-2xl h-full"
           >
-            <div className="border border-warm-gray-200 hover:border-crimson p-6 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
-              <p className="font-serif text-4xl font-bold text-crimson mb-1 group-hover:scale-110 transition-transform">
+            <div className="h-full border border-warm-gray-200 hover:border-crimson p-3.5 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
+              <p className="font-serif text-xl xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
                 <HeroAnimatedCount value="10" suffix="+" />
               </p>
-              <p className="text-xs uppercase tracking-widest text-gray-500 font-medium">
+              <p className="text-[9px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
                 Deliveries
               </p>
             </div>
@@ -573,20 +547,20 @@ const Hero = () => {
           <Card3D
             intensity={7}
             glareColor="rgba(var(--accent-primary-rgb), 0.08)"
-            className="hero-stat rounded-2xl"
+            className="hero-stat rounded-2xl h-full"
           >
-            <div className="border border-warm-gray-200 hover:border-crimson p-6 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
-              <p className="font-serif text-4xl font-bold text-crimson mb-1 group-hover:scale-110 transition-transform">
+            <div className="h-full border border-warm-gray-200 hover:border-crimson p-3.5 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
+              <p className="font-serif text-xl xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
                 <HeroAnimatedCount value="18" suffix="+" />
               </p>
-              <p className="text-xs uppercase tracking-widest text-gray-500 font-medium">
-                Technologies
+              <p className="text-[9px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
+                Tech Stack
               </p>
             </div>
           </Card3D>
         </div>
 
-        <div className="editorial-divider mt-16" />
+        <div className="editorial-divider mt-10 sm:mt-12" />
       </div>
     </section>
   );

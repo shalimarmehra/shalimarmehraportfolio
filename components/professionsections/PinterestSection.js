@@ -340,30 +340,30 @@ const PinterestSection = ({ handle = "devdossier" }) => {
     <section
       ref={sectionRef}
       id="creative"
-      className="py-24 relative overflow-hidden bg-cream scroll-mt-32"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-cream scroll-mt-32"
     >
       {/* Watermark */}
       <div
-        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-warm-gray-300 pointer-events-none select-none z-0"
+        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-10 font-serif font-light text-[68px] xs:text-[88px] sm:text-[120px] md:text-[150px] leading-none text-warm-gray-300 pointer-events-none select-none z-0"
         data-speed="-0.15"
       >
         06
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="w-[90%] mx-auto relative z-10">
         {/* Section Header */}
-        <div className="pinterest-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="pinterest-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#E60023]/10 border border-[#E60023]/20 rounded-full text-[11px] font-bold uppercase tracking-widest text-[#E60023] mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#E60023]/10 border border-[#E60023]/20 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#E60023] mb-3">
               <FaPinterest className="text-sm" />
               Creative Board
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
+            <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold text-ink tracking-tight">
               {feedInfo?.title
                 ? `${feedInfo.title} Pins`
                 : "Design Inspiration"}
             </h2>
-            <p className="text-gray-500 mt-3 font-sans text-sm sm:text-base max-w-xl">
+            <p className="text-gray-500 mt-2.5 font-sans text-xs sm:text-sm md:text-[15px] max-w-xl">
               {feedInfo?.description ||
                 "A curated collection of design ideas, UI patterns, typographic explorations, and creative references that fuel my work."}
             </p>

@@ -51,7 +51,7 @@ const YouTubeSection = ({ handle = "devdossier" }) => {
     <section
       ref={sectionRef}
       id="youtube"
-      className="py-24 relative overflow-hidden bg-ink scroll-mt-32"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-ink scroll-mt-32"
     >
       {/* BG accent glow */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0">
@@ -61,17 +61,17 @@ const YouTubeSection = ({ handle = "devdossier" }) => {
 
       {/* Large section watermark */}
       <div
-        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-white/5 pointer-events-none select-none z-0"
+        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-10 font-serif font-light text-[68px] xs:text-[88px] sm:text-[120px] md:text-[150px] leading-none text-white/5 pointer-events-none select-none z-0"
         data-speed="-0.15"
       >
         03
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="w-[90%] mx-auto relative z-10">
         {/* Section Header */}
-        <div className="yt-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="yt-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FF0000]/10 border border-[#FF0000]/30 rounded-full text-[11px] font-bold uppercase tracking-widest text-[#FF0000] mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FF0000]/10 border border-[#FF0000]/30 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#FF0000] mb-3">
               {stats?.thumbnailUrl ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
@@ -86,12 +86,12 @@ const YouTubeSection = ({ handle = "devdossier" }) => {
                 ? `${stats.title} · YouTube Channel`
                 : "Dev Dossier · YouTube Channel"}
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight">
+            <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-tight">
               {stats?.title
                 ? `${stats.title} Tutorials`
                 : "Dev Dossier Tutorials"}
             </h2>
-            <p className="text-gray-400 mt-3 font-sans text-sm sm:text-base max-w-xl line-clamp-3">
+            <p className="text-gray-400 mt-2.5 font-sans text-xs sm:text-sm md:text-[15px] max-w-xl line-clamp-3">
               {stats?.description ||
                 "High-fidelity engineering tutorials on React, Next.js, Node.js, and scalable web architectures — built for working developers."}
             </p>

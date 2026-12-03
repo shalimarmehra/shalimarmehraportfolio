@@ -206,33 +206,36 @@ const DevDossierSection = () => {
     <section
       ref={sectionRef}
       id="devdossier"
-      className="py-24 relative overflow-hidden bg-cream/40 border-y border-warm-gray-200 scroll-mt-32"
+      className="py-14 sm:py-16 lg:py-20 relative overflow-x-clip bg-cream/40 border-y border-warm-gray-200 scroll-mt-32"
     >
-      {/* Background Watermark */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 pointer-events-none select-none z-0">
-        <span className="scroll-watermark block text-[140px] md:text-[220px] font-black uppercase text-warm-gray-200/50 tracking-tighter leading-none">
-          DEVDOSSIER
-        </span>
-      </div>
+      <div className="w-[90%] mx-auto relative">
+        {/* Large section number */}
+        <div
+          aria-hidden="true"
+          className="scroll-watermark absolute -top-5 sm:-top-8 -left-3 sm:-left-7 font-serif font-light text-[72px] xs:text-[90px] sm:text-[124px] md:text-[148px] leading-none text-warm-gray-300/55 pointer-events-none select-none z-0"
+          data-speed="-0.15"
+        >
+          03
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="relative z-10">
         {/* Section Badge & Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="devdossier-animate inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/10 border border-crimson/20 mb-4">
+        <div className="text-left max-w-3xl mb-10 sm:mb-12">
+          <div className="devdossier-animate inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/10 border border-crimson/20 mb-3">
             <FaLaptopCode className="text-crimson text-xs" />
-            <span className="text-xs font-bold uppercase tracking-widest text-crimson">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-crimson">
               Digital Studio & Business Showcase
             </span>
           </div>
 
-          <h2 className="devdossier-animate font-serif text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-ink mb-6">
+          <h2 className="devdossier-animate font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight text-ink mb-4 leading-tight">
             Building High-Impact Digital Experiences with{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-crimson to-crimson-dark">
               DevDossier
             </span>
           </h2>
 
-          <p className="devdossier-animate text-base sm:text-lg text-charcoal/80 leading-relaxed">
+          <p className="devdossier-animate text-xs sm:text-sm md:text-base text-charcoal/80 leading-relaxed">
             As the founder of <strong>DevDossier</strong>, I partner with
             startup founders, agencies, and growing enterprises to craft custom
             web applications, scalable cloud solutions, and conversion-driven
@@ -240,7 +243,7 @@ const DevDossierSection = () => {
           </p>
 
           {/* Action Buttons */}
-          <div className="devdossier-animate mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="devdossier-animate mt-6 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
             <a
               href="https://devdossier.in"
               target="_blank"
@@ -263,7 +266,7 @@ const DevDossierSection = () => {
         </div>
 
         {/* Business Metrics Grid */}
-        <div className="devdossier-stats-grid grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-20">
+        <div className="devdossier-stats-grid grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 mb-12 sm:mb-14">
           {businessMetrics.map((metric, idx) => (
             <Card3D
               key={idx}
@@ -271,24 +274,24 @@ const DevDossierSection = () => {
               glareColor="rgba(var(--accent-primary-rgb), 0.08)"
               className="devdossier-stat-card rounded-2xl h-full"
             >
-              <div className="h-full p-6 rounded-2xl bg-white/85 backdrop-blur-sm border border-warm-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
-                <div className="w-10 h-10 rounded-xl bg-crimson/10 flex items-center justify-center mb-3">
+              <div className="h-full p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-sm border border-warm-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-crimson/10 flex items-center justify-center mb-2.5 sm:mb-3">
                   {metric.icon}
                 </div>
-                <div className="font-serif text-3xl sm:text-4xl font-black text-ink tracking-tight mb-1">
+                <div className="font-serif text-2xl sm:text-3xl md:text-4xl font-black text-ink tracking-tight mb-0.5">
                   {metric.value}
                 </div>
-                <div className="text-sm font-bold text-ink mb-1">
+                <div className="text-xs sm:text-sm font-bold text-ink mb-0.5">
                   {metric.label}
                 </div>
-                <div className="text-xs text-charcoal/60">{metric.subtext}</div>
+                <div className="text-[11px] sm:text-xs text-charcoal/60">{metric.subtext}</div>
               </div>
             </Card3D>
           ))}
         </div>
 
         {/* Services & Capabilities Interactive Section */}
-        <div className="devdossier-animate bg-white rounded-3xl border border-warm-gray-200 p-6 sm:p-10 shadow-lg mb-20">
+        <div className="devdossier-animate bg-white rounded-3xl border border-warm-gray-200 p-5 sm:p-8 shadow-lg mb-12 sm:mb-14">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-warm-gray-200">
             <div>
               <h3 className="text-2xl font-bold text-ink">
@@ -414,18 +417,18 @@ const DevDossierSection = () => {
         </div>
 
         {/* Process Timeline */}
-        <div className="devdossier-animate mb-16">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h3 className="text-2xl sm:text-3xl font-black text-ink mb-3">
+        <div className="devdossier-animate mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-ink mb-2">
               The DevDossier Workflow
             </h3>
-            <p className="text-sm text-charcoal/70">
+            <p className="text-xs sm:text-sm text-charcoal/70">
               A structured, transparent engineering process to transform ideas
               into market-ready software.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {processSteps.map((step, index) => (
               <Card3D
                 key={index}
@@ -450,15 +453,15 @@ const DevDossierSection = () => {
         </div>
 
         {/* DevDossier Banner Call to Action */}
-        <div className="devdossier-animate relative rounded-3xl bg-gradient-to-r from-crimson-dark via-crimson to-crimson p-8 sm:p-12 text-white overflow-hidden shadow-2xl">
+        <div className="devdossier-animate relative rounded-3xl bg-gradient-to-r from-crimson-dark via-crimson to-crimson p-6 sm:p-10 text-white overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
-            <div className="max-w-2xl space-y-3">
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight text-white">
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
+            <div className="max-w-2xl space-y-2.5">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-tight text-white">
                 Accelerate Your Tech Vision with DevDossier
               </h3>
-              <p className="text-sm sm:text-base text-cream/90 font-medium">
+              <p className="text-xs sm:text-sm md:text-base text-cream/90 font-medium">
                 Looking to build a custom web app, revamp your agency website,
                 or optimize your platform for maximum speed? Let&apos;s discuss your
                 project today.
@@ -486,6 +489,7 @@ const DevDossierSection = () => {
               </a>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

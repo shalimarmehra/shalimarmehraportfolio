@@ -19,7 +19,7 @@ const TechTicker = () => {
   ];
 
   return (
-    <div className="w-full border-y border-warm-gray-200/80 bg-white py-6 overflow-hidden select-none relative z-10 my-16 theme-transition flex flex-col gap-4">
+    <div className="w-full border-y border-warm-gray-200/80 bg-white py-4 sm:py-5 overflow-hidden select-none relative z-10 my-8 sm:my-12 theme-transition flex flex-col gap-3">
       {/* Row 1: Scrolling Left */}
       <div className="flex animate-marquee whitespace-nowrap gap-16 text-ink uppercase font-serif text-[11px] sm:text-xs tracking-[0.25em] font-extrabold">
         {[...row1Items, ...row1Items, ...row1Items].map((item, idx) => (

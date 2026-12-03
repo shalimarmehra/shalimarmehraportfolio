@@ -6,12 +6,8 @@ const PROFESSION_SECTIONS = [
   { id: "quick-bio", label: "Bio" },
   { id: "projects", label: "Projects" },
   { id: "devdossier", label: "DevDossier" },
-  { id: "youtube", label: "YouTube" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
-  { id: "creative", label: "Creative" },
-  { id: "testimonials", label: "Testimonials" },
-  { id: "playground", label: "Playground" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
@@ -19,9 +15,7 @@ const PROFESSION_SECTIONS = [
 const PASSION_SECTIONS = [
   { id: "creative-overview", label: "3D Atlas" },
   { id: "creative-videos", label: "Videos" },
-  { id: "creative-gaming", label: "Gaming" },
   { id: "creative-hobbies", label: "Landscapes" },
-  { id: "church-media", label: "Church Media" },
   { id: "contact", label: "Connect" },
 ];
 

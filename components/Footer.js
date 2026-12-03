@@ -8,9 +8,7 @@ import {
   FaHeart,
   FaGlobe,
   FaYoutube,
-  FaGamepad,
   FaCompass,
-  FaChurch,
 } from "react-icons/fa";
 import {
   IoLogoLinkedin,
@@ -120,19 +118,9 @@ const Footer = ({ viewState = "profession" }) => {
       icon: <FaYoutube className="text-[10px]" />,
     },
     {
-      label: "Gaming",
-      id: "creative-gaming",
-      icon: <FaGamepad className="text-[10px]" />,
-    },
-    {
       label: "Travel",
       id: "creative-hobbies",
       icon: <FaCompass className="text-[10px]" />,
-    },
-    {
-      label: "Church Media",
-      id: "church-media",
-      icon: <FaChurch className="text-[10px]" />,
     },
     {
       label: "Contact",
@@ -181,9 +169,9 @@ const Footer = ({ viewState = "profession" }) => {
         </span>
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-10">
+      <div className="relative w-[90%] mx-auto pt-12 pb-8">
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-12">
           {/* Col 1+2 — Brand block */}
           <div className="lg:col-span-2 space-y-6">
             <div className="flex items-center gap-3">
@@ -202,15 +190,15 @@ const Footer = ({ viewState = "profession" }) => {
                 </p>
                 <p className="text-[10px] text-white/45 uppercase tracking-widest font-medium mt-1">
                   {isPassion
-                    ? "Traveler · Videographer · Gamer · Media"
+                    ? "Traveler · Videographer · Visual Storyteller"
                     : "Full-Stack Developer · Founder @ DevDossier"}
                 </p>
               </div>
             </div>
 
-            <p className="text-sm text-white/55 leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm text-white/55 leading-relaxed max-w-sm">
               {isPassion
-                ? "Field dispatches beyond the terminal — exploring high-altitude trails, cinematic frames, gaming realms, and live church production."
+                ? "Field dispatches beyond the terminal — exploring high-altitude trails, cinematic frames, and visual travel stories."
                 : "Building high-performance digital architectures and refined interfaces at the intersection of engineering and AI."}
             </p>
 

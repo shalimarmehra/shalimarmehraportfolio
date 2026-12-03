@@ -102,13 +102,13 @@ const BottomToUpButton = () => {
   return (
     <div
       ref={buttonRef}
-      className="fixed bottom-6 right-6 z-40"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40"
       style={{ pointerEvents: isVisible ? "auto" : "none" }}
     >
       <button
         onClick={scrollToTop}
         onKeyDown={handleKeyDown}
-        className="relative flex items-center justify-center w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm border border-warm-gray-200 text-warm-gray-400 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-crimson hover:text-crimson active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 group"
+        className="relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 backdrop-blur-sm border border-warm-gray-200 text-warm-gray-400 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-crimson hover:text-crimson active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 group"
         aria-label="Scroll to top"
         tabIndex={isVisible ? 0 : -1}
       >

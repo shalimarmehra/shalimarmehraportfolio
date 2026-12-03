@@ -135,15 +135,15 @@ const ThemeCustomizer = () => {
   };
 
   return (
-    <div className="fixed bottom-6 left-6 z-40" ref={panelRef}>
+    <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40" ref={panelRef}>
       {/* Floating Theme Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-center w-12 h-12 rounded-full bg-white border border-warm-gray-200 hover:border-crimson text-gray-500 hover:text-crimson shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 active:scale-95 group"
+        className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-warm-gray-200 hover:border-crimson text-gray-500 hover:text-crimson shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 active:scale-95 group"
         aria-label="Theme Customizer"
         data-cursor-text="THEME"
       >
-        <BsPaletteFill className="w-5 h-5 transition-transform duration-500 group-hover:rotate-45" />
+        <BsPaletteFill className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-500 group-hover:rotate-45" />
       </button>
 
       {/* Slide-up Panel */}

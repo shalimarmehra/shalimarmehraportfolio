@@ -90,25 +90,33 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-24 bg-transparent relative overflow-hidden scroll-mt-32"
+      className="py-14 sm:py-16 lg:py-20 bg-transparent relative overflow-x-clip scroll-mt-32"
       ref={ref}
       style={slideUpAnimation}
     >
-      {/* Large section number */}
-      <div
-        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-warm-gray-300 pointer-events-none select-none z-0"
-        data-speed="-0.15"
-      >
-        09
-      </div>
+      <div className="w-[90%] mx-auto relative">
+        {/* Large section number */}
+        <div
+          aria-hidden="true"
+          className="scroll-watermark absolute -top-5 sm:-top-8 -left-3 sm:-left-7 font-serif font-light text-[72px] xs:text-[90px] sm:text-[124px] md:text-[148px] leading-none text-warm-gray-300/55 pointer-events-none select-none z-0"
+          data-speed="-0.15"
+        >
+          06
+        </div>
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="relative z-10">
         {/* Section Header */}
-        <div className="mb-12 text-center md:text-left">
-          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
+        <div className="mb-8 sm:mb-10 text-left">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="w-8 h-[2px] bg-crimson inline-block" />
+            <span className="text-crimson text-[10px] sm:text-xs font-mono tracking-widest uppercase font-bold">
+              Story &amp; Credentials
+            </span>
+          </div>
+          <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold text-ink tracking-tight">
             About Me
           </h2>
-          <p className="text-gray-500 font-sans mt-3 text-sm sm:text-base max-w-xl">
+          <p className="text-gray-500 font-sans mt-2.5 text-xs sm:text-sm md:text-[15px] max-w-xl">
             My background, academic accomplishments, and credentials that drive
             my engineering philosophy.
           </p>
@@ -137,12 +145,12 @@ const About = () => {
         </div>
 
         {/* Layout Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
-          {/* Column 1: Narrative Story (Visible on desktop or when active tab is story) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10">
+          {/* Column 1: Narrative Story */}
           <div
-            className={`md:col-span-6 space-y-6 ${activeTab === "story" ? "block" : "hidden md:block"}`}
+            className={`md:col-span-6 space-y-5 ${activeTab === "story" ? "block" : "hidden md:block"}`}
           >
-            <div className="bg-white p-6 sm:p-8 rounded-3xl space-y-6 border border-warm-gray-200">
+            <div className="bg-white p-5 sm:p-7 rounded-3xl space-y-5 border border-warm-gray-200">
               {/* Stylized Profile Card (inspired by cyclorama cover layout) */}
               <div className="relative font-sans border-b border-warm-gray-100 pb-8 mb-6">
                 {/* Horizontal line intersecting with lowercase 'profile' */}
@@ -410,6 +418,7 @@ const About = () => {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

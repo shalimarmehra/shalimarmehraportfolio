@@ -93,31 +93,38 @@ const Experience = () => {
     <section
       ref={sectionRef}
       id="experience"
-      className="py-24 relative overflow-hidden scroll-mt-32"
+      className="py-14 sm:py-16 lg:py-20 relative overflow-x-clip scroll-mt-32"
     >
-      {/* Large section number */}
-      <div
-        className="scroll-watermark absolute top-2 left-4 lg:top-4 lg:left-12 font-serif font-light text-[100px] sm:text-[140px] md:text-[180px] leading-none text-warm-gray-300 pointer-events-none select-none z-0"
-        data-speed="-0.15"
-      >
-        04
-      </div>
+      <div className="w-[90%] mx-auto relative">
+        {/* Large section number */}
+        <div
+          aria-hidden="true"
+          className="scroll-watermark absolute -top-5 sm:-top-8 -left-3 sm:-left-7 font-serif font-light text-[72px] xs:text-[90px] sm:text-[124px] md:text-[148px] leading-none text-warm-gray-300/55 pointer-events-none select-none z-0"
+          data-speed="-0.15"
+        >
+          04
+        </div>
 
-      <div className="max-w-4xl mx-auto px-6 relative z-10">
-        <div className="mb-16 text-center md:text-left relative z-10">
-          <span className="cross-marker mb-4 block text-crimson" aria-hidden="true" />
-          <h2 className="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight">
+        <div className="relative z-10">
+        <div className="mb-10 sm:mb-12 text-left relative z-10">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="w-8 h-[2px] bg-crimson inline-block" />
+            <span className="text-crimson text-[10px] sm:text-xs font-mono tracking-widest uppercase font-bold">
+              Career Timeline
+            </span>
+          </div>
+          <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-bold text-ink tracking-tight">
             Professional Journey
           </h2>
-          <p className="text-gray-500 mt-3 text-sm sm:text-base max-w-xl font-sans">
+          <p className="text-gray-500 mt-2.5 text-xs sm:text-sm md:text-[15px] max-w-xl font-sans">
             My professional timeline as an engineer, freelancer, and digital
             entrepreneur.
           </p>
-          <div className="editorial-divider mt-6 w-16 h-px bg-warm-gray-300" />
+          <div className="editorial-divider mt-5 w-16 h-px bg-warm-gray-300" />
         </div>
 
         {/* Timeline Layout */}
-        <div className="timeline-container relative pl-8 ml-4 space-y-12 pb-10">
+        <div className="timeline-container relative pl-6 sm:pl-8 ml-2 sm:ml-4 space-y-6 sm:space-y-8 pb-6">
           {/* Static Background Line */}
           <div className="absolute left-[-1px] top-4 bottom-0 w-[2px] bg-crimson/10 rounded-full" />
 
@@ -130,11 +137,11 @@ const Experience = () => {
           {experiences.map((exp, idx) => (
             <div key={exp.id} className="exp-card relative">
               {/* Timeline dot node */}
-              <span className="timeline-dot absolute -left-[41px] top-3 w-4 h-4 rounded-full bg-crimson border-4 border-cream shadow-sm z-20" />
+              <span className="timeline-dot absolute -left-[33px] sm:-left-[41px] top-3 w-4 h-4 rounded-full bg-crimson border-4 border-cream shadow-sm z-20" />
 
               {/* Experience Card */}
               <div
-                className={`exp-card-body bg-white border border-warm-gray-200 rounded-2xl p-6 hover:border-crimson transition-colors duration-300 ${idx === 0 ? "border-l-4 border-l-crimson shadow-md" : "border-l-4 border-l-gray-300 hover:shadow-md"}`}
+                className={`exp-card-body bg-white border border-warm-gray-200 rounded-2xl p-4 sm:p-6 hover:border-crimson transition-colors duration-300 ${idx === 0 ? "border-l-4 border-l-crimson shadow-md" : "border-l-4 border-l-gray-300 hover:shadow-md"}`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                   <div>
@@ -155,12 +162,13 @@ const Experience = () => {
                   </div>
                 </div>
 
-                <p className="text-gray-500 text-sm leading-relaxed">
+                <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
                   {exp.description}
                 </p>
               </div>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>

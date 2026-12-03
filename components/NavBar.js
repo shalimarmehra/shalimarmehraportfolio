@@ -7,9 +7,7 @@ import {
   FaFileDownload,
   FaGlobe,
   FaYoutube,
-  FaGamepad,
   FaCompass,
-  FaChurch,
   FaSearch,
 } from "react-icons/fa";
 import { FiCommand } from "react-icons/fi";
@@ -37,19 +35,9 @@ const PASSION_LINKS = [
     icon: <FaYoutube className="text-[10px]" />,
   },
   {
-    label: "Gaming",
-    id: "creative-gaming",
-    icon: <FaGamepad className="text-[10px]" />,
-  },
-  {
     label: "Travel",
     id: "creative-hobbies",
     icon: <FaCompass className="text-[10px]" />,
-  },
-  {
-    label: "Ministry",
-    id: "church-media",
-    icon: <FaChurch className="text-[10px]" />,
   },
   {
     label: "Connect",
@@ -184,7 +172,7 @@ const NavBar = () => {
             : "h-[72px] sm:h-[76px] bg-[#FAF8F5]/80 border-warm-gray-200/40 backdrop-blur-xl"
       }`}
     >
-      <div className="flex items-center justify-between h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 gap-2 sm:gap-4">
+      <div className="flex items-center justify-between h-full w-[90%] mx-auto gap-2 sm:gap-3">
         {/* BRAND BLOCK */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
@@ -208,13 +196,13 @@ const NavBar = () => {
             </div>
             <div className="flex flex-col">
               <span
-                className={`font-serif text-sm sm:text-base md:text-lg font-bold tracking-tight leading-none hidden min-[380px]:inline ${
+                className={`font-serif text-sm sm:text-base font-bold tracking-tight leading-none hidden min-[380px]:inline ${
                   isPassion ? "text-white" : "text-ink"
                 }`}
               >
                 Shalimar{" "}
                 <span
-                  className={`transition-colors duration-500 hidden sm:inline ${
+                  className={`transition-colors duration-500 hidden xl:inline ${
                     isPassion ? "text-amber-400" : "text-crimson"
                   }`}
                 >
@@ -246,9 +234,9 @@ const NavBar = () => {
         </div>
 
         {/* CENTER NAVIGATION CAPSULE (Desktop lg+) */}
-        <div className="hidden lg:flex items-center justify-center flex-1 max-w-2xl px-2">
+        <div className="hidden lg:flex items-center justify-center flex-1 min-w-0 px-1">
           <div
-            className={`flex items-center gap-1 p-1 rounded-full border backdrop-blur-md overflow-x-auto no-scrollbar transition-colors duration-500 ${
+            className={`flex items-center gap-0.5 xl:gap-1 p-1 rounded-full border backdrop-blur-md overflow-x-auto no-scrollbar transition-colors duration-500 ${
               isPassion
                 ? "bg-white/[0.05] border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]"
                 : "bg-warm-gray-100/85 border-warm-gray-200/80 shadow-inner"
@@ -260,7 +248,7 @@ const NavBar = () => {
                 <button
                   key={link.id}
                   onClick={() => handleScrollTo(link.id)}
-                  className={`relative uppercase tracking-widest text-[10px] font-sans font-bold px-3 py-1.5 rounded-full transition-all duration-300 whitespace-nowrap group flex items-center gap-1.5 border ${
+                  className={`relative uppercase tracking-wider xl:tracking-widest text-[9.5px] xl:text-[10px] font-sans font-bold px-2.5 xl:px-3 py-1.5 rounded-full transition-all duration-300 whitespace-nowrap group flex items-center gap-1.5 border ${
                     isPassion
                       ? isActive
                         ? "text-amber-300 bg-amber-500/15 border-amber-400/35 shadow-[0_2px_12px_rgba(245,158,11,0.18)]"
@@ -448,11 +436,13 @@ const NavBar = () => {
             : "bg-white/95 border-warm-gray-200/80 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
         } ${
           isOpen
-            ? "max-h-[calc(100dvh-76px)] overflow-y-auto opacity-100 py-6 px-5 sm:px-8"
+            ? "max-h-[calc(100dvh-76px)] overflow-y-auto opacity-100 py-4 sm:py-5"
             : "max-h-0 overflow-hidden opacity-0 pointer-events-none"
         }`}
       >
-        <div className="flex flex-col gap-3 max-w-7xl mx-auto">
+        <div
+          className={`flex flex-col gap-2.5 w-[90%] mx-auto`}
+        >
           {/* Mode Toggle & Status */}
           <div
             className={`flex items-center justify-between rounded-2xl p-2 border shadow-xs ${
@@ -521,7 +511,11 @@ const NavBar = () => {
               <FaSearch
                 className={`text-xs ${isPassion ? "text-amber-400" : "text-crimson"}`}
               />
-              <span>Search sections, projects & skills...</span>
+              <span>
+                {isPassion
+                  ? "Search 3D atlas, videos & travel..."
+                  : "Search bio, projects, DevDossier & skills..."}
+              </span>
             </span>
             <kbd
               className={`inline-flex items-center gap-0.5 px-2 py-0.5 text-[9px] font-mono font-bold rounded-lg border ${

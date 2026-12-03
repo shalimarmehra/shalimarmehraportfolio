@@ -29,7 +29,7 @@ export default function YouTubeStats({ handle = "devdossier" }) {
 
   if (loading) {
     return (
-      <div className="w-full max-w-4xl mx-auto p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 animate-pulse">
+      <div className="w-[90%] max-w-4xl mx-auto p-5 sm:p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 animate-pulse">
         <div className="flex flex-col md:flex-row items-center gap-6">
           <div className="w-24 h-24 rounded-full bg-white/10"></div>
           <div className="flex-1 space-y-4 w-full">
@@ -48,8 +48,8 @@ export default function YouTubeStats({ handle = "devdossier" }) {
 
   if (error || !stats) {
     return (
-      <div className="w-full max-w-4xl mx-auto p-6 rounded-2xl bg-red-500/10 backdrop-blur-md border border-red-500/20 text-red-200">
-        <p className="flex items-center gap-2">
+      <div className="w-[90%] max-w-4xl mx-auto p-5 sm:p-6 rounded-2xl bg-red-500/10 backdrop-blur-md border border-red-500/20 text-red-200">
+        <p className="flex items-center gap-2 text-xs sm:text-sm">
           <FaYoutube className="text-red-500" />
           Error loading YouTube stats. Please check your API key configuration.
         </p>
@@ -72,7 +72,7 @@ export default function YouTubeStats({ handle = "devdossier" }) {
     : `https://youtube.com/@${handle}?sub_confirmation=1`;
 
   return (
-    <div className="w-full max-w-4xl mx-auto relative group">
+    <div className="w-[90%] max-w-4xl mx-auto relative group">
       {/* Background glowing effect */}
       <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-orange-500 rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
 
