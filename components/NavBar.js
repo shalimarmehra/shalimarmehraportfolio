@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { IoMdMail } from "react-icons/io";
 import {
@@ -46,20 +47,33 @@ const PASSION_LINKS = [
   },
 ];
 
-const NavBar = () => {
+const NavBar = ({ viewState: propViewState, onSwitchView }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [viewState, setViewState] = useState("profession");
+  const [internalViewState, setInternalViewState] = useState("profession");
   const [activeId, setActiveId] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
+  const viewState = propViewState ?? internalViewState;
   const isPassion = viewState === "passion";
 
   const handleSwitchView = (view) => {
-    if (view === viewState) return;
-    setViewState(view);
+    if (view === viewState) {
+      setIsOpen(false);
+      return;
+    }
+    setIsOpen(false);
+    if (onSwitchView) {
+      onSwitchView(view);
+      if (pathname !== "/") {
+        router.push("/");
+      }
+      return;
+    }
+    document.documentElement.dataset.persona = view;
     localStorage.setItem("portfolioViewState", view);
+    setInternalViewState(view);
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("portfolio-view-change", { detail: view }),
@@ -71,14 +85,21 @@ const NavBar = () => {
   };
 
   useEffect(() => {
-    const saved = localStorage.getItem("portfolioViewState");
-    if (saved === "passion" || saved === "profession") {
-      setViewState(saved);
+    if (!propViewState) {
+      const saved = localStorage.getItem("portfolioViewState");
+      if (saved === "passion" || saved === "profession") {
+        setInternalViewState(saved);
+        document.documentElement.dataset.persona = saved;
+      }
     }
     const handleViewChange = (e) => {
-      const nextView = e.detail && e.detail.view ? e.detail.view : e.detail;
-      if (nextView === "passion" || nextView === "profession") {
-        setViewState(nextView);
+      const nextView = e.detail?.viewState ?? e.detail?.view ?? e.detail;
+      if (
+        !propViewState &&
+        (nextView === "passion" || nextView === "profession")
+      ) {
+        setInternalViewState(nextView);
+        document.documentElement.dataset.persona = nextView;
       }
       setIsOpen(false);
       setActiveId("");
@@ -96,7 +117,7 @@ const NavBar = () => {
       window.removeEventListener("portfolio-view-change", handleViewChange);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [propViewState]);
 
   const handleScrollTo = (id) => {
     setIsOpen(false);
@@ -162,22 +183,22 @@ const NavBar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out border-b ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-150 ease-out border-b ${
         isPassion
           ? isScrolled
-            ? "h-[64px] sm:h-[68px] bg-[#0B1512]/92 border-amber-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
-            : "h-[72px] sm:h-[76px] bg-[#080F0D]/75 border-white/10 backdrop-blur-xl"
+            ? "h-[56px] sm:h-[64px] bg-[#0B1512]/92 border-amber-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
+            : "h-[60px] sm:h-[68px] bg-[#080F0D]/80 border-white/10 backdrop-blur-xl"
           : isScrolled
-            ? "h-[64px] sm:h-[68px] bg-white/92 border-warm-gray-200/80 shadow-[0_10px_35px_rgba(26,26,26,0.06)] backdrop-blur-2xl"
-            : "h-[72px] sm:h-[76px] bg-[#FAF8F5]/80 border-warm-gray-200/40 backdrop-blur-xl"
+            ? "h-[56px] sm:h-[64px] bg-white/94 border-warm-gray-200/80 shadow-[0_10px_35px_rgba(26,26,26,0.06)] backdrop-blur-2xl"
+            : "h-[60px] sm:h-[68px] bg-[#FAF8F5]/85 border-warm-gray-200/50 backdrop-blur-xl"
       }`}
     >
       <div className="flex items-center justify-between h-full w-[90%] mx-auto gap-2 sm:gap-3">
         {/* BRAND BLOCK */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center shrink-0 min-w-0">
           <Link
             href="/"
-            className="flex items-center gap-2.5 group transition-transform duration-300 active:scale-95"
+            className="flex items-center gap-2 sm:gap-2.5 group transition-transform duration-200 active:scale-95"
             onClick={(e) => {
               if (pathname === "/") {
                 e.preventDefault();
@@ -185,46 +206,61 @@ const NavBar = () => {
               }
             }}
           >
-            <div
-              className={`w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-serif font-bold text-base sm:text-lg transition-all duration-500 border ${
-                isPassion
-                  ? "bg-gradient-to-br from-amber-500 to-emerald-500 text-[#07100D] border-amber-300/40 shadow-[0_4px_20px_rgba(245,158,11,0.3)] group-hover:scale-105"
-                  : "bg-ink text-white border-white/10 shadow-[0_4px_14px_rgba(26,26,26,0.18)] group-hover:bg-crimson group-hover:shadow-[0_4px_20px_rgba(var(--accent-primary-rgb),0.35)]"
-              }`}
-            >
-              {isPassion ? <FaCompass className="text-base" /> : "SM."}
+            <div className="shrink-0 flex items-center justify-center">
+              <Image
+                src="/logo-dark.png"
+                alt="SM Monogram"
+                width={44}
+                height={24}
+                priority
+                className={`w-8 sm:w-10 h-auto object-contain transition-transform duration-150 group-hover:scale-105 ${
+                  isPassion ? "hidden" : "block"
+                }`}
+              />
+              <Image
+                src="/logo-light.png"
+                alt="SM Monogram"
+                width={44}
+                height={24}
+                priority
+                className={`w-8 sm:w-10 h-auto object-contain transition-transform duration-150 group-hover:scale-105 ${
+                  isPassion ? "block" : "hidden"
+                }`}
+              />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col justify-center min-w-0">
               <span
-                className={`font-serif text-sm sm:text-base font-bold tracking-tight leading-none hidden min-[380px]:inline ${
+                className={`font-serif text-[13px] xs:text-sm sm:text-base font-bold tracking-tight leading-tight truncate ${
                   isPassion ? "text-white" : "text-ink"
                 }`}
               >
                 Shalimar{" "}
                 <span
-                  className={`transition-colors duration-500 hidden xl:inline ${
+                  className={`transition-colors duration-150 hidden min-[400px]:inline lg:hidden xl:inline ${
                     isPassion ? "text-amber-400" : "text-crimson"
                   }`}
                 >
                   Mehra
                 </span>
               </span>
-              <div className="flex items-center gap-1.5 mt-1">
+              <div className="flex items-center gap-1.5 mt-0.5 leading-none">
                 {isPassion ? (
                   <>
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                    <span className="text-[9px] font-mono font-semibold text-emerald-300/80 uppercase tracking-widest hidden xs:inline">
-                      28.61°N · Explorer
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" />
+                    <span className="text-[8.5px] sm:text-[9px] font-mono font-semibold text-emerald-300/85 uppercase tracking-wider truncate">
+                      <span className="sm:hidden">Exploring</span>
+                      <span className="hidden sm:inline">28.61°N · Explorer</span>
                     </span>
                   </>
                 ) : (
                   <>
-                    <span className="relative flex h-2 w-2">
+                    <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                      <span className="relative inline-flex rounded-full h-full w-full bg-emerald-500"></span>
                     </span>
-                    <span className="text-[9px] font-sans font-semibold text-emerald-700 uppercase tracking-wider hidden xs:inline">
-                      Available for work
+                    <span className="text-[8.5px] sm:text-[9px] font-sans font-semibold text-emerald-700 uppercase tracking-wider truncate">
+                      <span className="sm:hidden">Available</span>
+                      <span className="hidden sm:inline">Available for work</span>
                     </span>
                   </>
                 )}
@@ -236,7 +272,7 @@ const NavBar = () => {
         {/* CENTER NAVIGATION CAPSULE (Desktop lg+) */}
         <div className="hidden lg:flex items-center justify-center flex-1 min-w-0 px-1">
           <div
-            className={`flex items-center gap-0.5 xl:gap-1 p-1 rounded-full border backdrop-blur-md overflow-x-auto no-scrollbar transition-colors duration-500 ${
+            className={`flex items-center gap-0.5 xl:gap-1 p-1 rounded-full border backdrop-blur-md overflow-x-auto no-scrollbar transition-colors duration-150 ${
               isPassion
                 ? "bg-white/[0.05] border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]"
                 : "bg-warm-gray-100/85 border-warm-gray-200/80 shadow-inner"
@@ -248,7 +284,7 @@ const NavBar = () => {
                 <button
                   key={link.id}
                   onClick={() => handleScrollTo(link.id)}
-                  className={`relative uppercase tracking-wider xl:tracking-widest text-[9.5px] xl:text-[10px] font-sans font-bold px-2.5 xl:px-3 py-1.5 rounded-full transition-all duration-300 whitespace-nowrap group flex items-center gap-1.5 border ${
+                  className={`relative uppercase tracking-wider xl:tracking-widest text-[9.5px] xl:text-[10px] font-sans font-bold px-2.5 xl:px-3 py-1.5 rounded-full transition-all duration-150 whitespace-nowrap group flex items-center gap-1.5 border ${
                     isPassion
                       ? isActive
                         ? "text-amber-300 bg-amber-500/15 border-amber-400/35 shadow-[0_2px_12px_rgba(245,158,11,0.18)]"
@@ -327,10 +363,10 @@ const NavBar = () => {
             </kbd>
           </div>
 
-          {/* Mobile Search Pill */}
+          {/* Mobile Search Pill — Matched h-9 symmetry with Hamburger & Badge */}
           <button
             onClick={() => handleOpenSearch()}
-            className={`md:hidden flex items-center gap-1.5 px-3 py-1.5 border rounded-full shadow-xs active:scale-95 transition-all text-xs font-sans font-medium ${
+            className={`md:hidden h-9 w-9 xs:w-auto xs:px-3.5 flex items-center justify-center gap-1.5 border rounded-full shadow-xs active:scale-95 transition-all text-xs font-sans font-medium ${
               isPassion
                 ? "border-white/15 bg-white/[0.06] text-stone-200 hover:border-amber-400/50"
                 : "border-warm-gray-200/80 bg-white/90 text-gray-600 hover:text-crimson"
@@ -345,27 +381,23 @@ const NavBar = () => {
             </span>
           </button>
 
-          {/* Resume CTA */}
-          <a
-            href="/resume-protected.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`hidden sm:flex items-center gap-1.5 uppercase tracking-widest text-[10px] font-bold px-3.5 py-2 border rounded-full transition-all duration-200 shadow-xs hover:scale-[1.02] active:scale-95 ${
-              isPassion
-                ? "text-stone-200 hover:text-amber-300 border-white/15 hover:border-amber-400/50 bg-white/[0.05]"
-                : "text-gray-600 hover:text-crimson border-warm-gray-200/80 hover:border-crimson/50 bg-white/90"
-            }`}
-          >
-            <FaFileDownload
-              className={`text-xs ${isPassion ? "text-emerald-400" : "text-gray-400"}`}
-            />
-            <span>Resume</span>
-          </a>
+          {/* Resume CTA (Profession only) */}
+          {!isPassion && (
+            <a
+              href="/resume-protected.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:flex items-center gap-1.5 uppercase tracking-widest text-[10px] font-bold px-3.5 py-2 border rounded-full transition-all duration-150 shadow-xs hover:scale-[1.02] active:scale-95 text-gray-600 hover:text-crimson border-warm-gray-200/80 hover:border-crimson/50 bg-white/90"
+            >
+              <FaFileDownload className="text-xs text-gray-400" />
+              <span>Resume</span>
+            </a>
+          )}
 
           {/* Primary Contact CTA */}
           <button
             onClick={() => handleScrollTo("contact")}
-            className={`hidden lg:flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full shadow-sm hover:shadow-md transition-all duration-500 active:scale-95 ${
+            className={`hidden lg:flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full shadow-sm hover:shadow-md transition-all duration-150 active:scale-95 ${
               isPassion
                 ? "bg-gradient-to-r from-amber-500 to-emerald-500 text-[#07100D] hover:brightness-110 shadow-amber-500/20"
                 : "bg-crimson hover:bg-crimson-dark text-white shadow-crimson/15"
@@ -418,25 +450,25 @@ const NavBar = () => {
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className={`fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-300 z-30 lg:hidden ${
-            isScrolled ? "top-[64px] sm:top-[68px]" : "top-[72px] sm:top-[76px]"
+          className={`fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-200 z-30 lg:hidden ${
+            isScrolled ? "top-[56px] sm:top-[64px]" : "top-[60px] sm:top-[68px]"
           }`}
         />
       )}
 
       {/* MOBILE & TABLET DRAWER */}
       <div
-        className={`absolute left-0 w-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden border-b shadow-2xl z-40 rounded-b-3xl ${
+        className={`absolute left-0 w-full transition-all duration-200 ease-out lg:hidden border-b shadow-2xl z-40 rounded-b-3xl ${
           isScrolled
-            ? "top-[64px] sm:top-[68px]"
-            : "top-[72px] sm:top-[76px]"
+            ? "top-[56px] sm:top-[64px]"
+            : "top-[60px] sm:top-[68px]"
         } ${
           isPassion
             ? "bg-[#0B1512]/95 border-amber-500/20 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
             : "bg-white/95 border-warm-gray-200/80 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
         } ${
           isOpen
-            ? "max-h-[calc(100dvh-76px)] overflow-y-auto opacity-100 py-4 sm:py-5"
+            ? "max-h-[calc(100dvh-64px)] overflow-y-auto opacity-100 py-4 sm:py-5"
             : "max-h-0 overflow-hidden opacity-0 pointer-events-none"
         }`}
       >
@@ -607,27 +639,26 @@ const NavBar = () => {
           >
             <button
               onClick={() => handleScrollTo("contact")}
-              className={`w-full font-sans font-bold uppercase tracking-widest text-xs py-3.5 rounded-full flex items-center justify-center gap-2 shadow-md transition-all duration-300 active:scale-95 ${
+              className={`w-full font-sans font-bold uppercase tracking-widest text-xs py-3.5 rounded-full flex items-center justify-center gap-2 shadow-md transition-all duration-150 active:scale-95 ${
                 isPassion
                   ? "bg-gradient-to-r from-amber-500 to-emerald-500 text-[#07100D]"
                   : "bg-crimson hover:bg-crimson-dark text-white shadow-crimson/20"
               }`}
             >
-              Get In Touch <IoMdMail className="text-base" />
+              {isPassion ? "Collaborate" : "Get In Touch"}{" "}
+              <IoMdMail className="text-base" />
             </button>
 
-            <a
-              href="/resume-protected.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex sm:hidden items-center justify-center gap-2 py-3 border rounded-full text-[10px] font-bold shadow-2xs transition-all uppercase tracking-wider active:scale-95 ${
-                isPassion
-                  ? "border-white/15 bg-white/[0.04] text-stone-200 hover:border-amber-400/50"
-                  : "border-warm-gray-200/90 bg-white text-gray-700 hover:text-crimson hover:border-crimson/50"
-              }`}
-            >
-              <FaFileDownload className="text-xs opacity-60" /> Resume PDF
-            </a>
+            {!isPassion && (
+              <a
+                href="/resume-protected.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex sm:hidden items-center justify-center gap-2 py-3 border rounded-full text-[10px] font-bold shadow-2xs transition-all uppercase tracking-wider active:scale-95 border-warm-gray-200/90 bg-white text-gray-700 hover:text-crimson hover:border-crimson/50"
+              >
+                <FaFileDownload className="text-xs opacity-60" /> Resume PDF
+              </a>
+            )}
           </div>
         </div>
       </div>

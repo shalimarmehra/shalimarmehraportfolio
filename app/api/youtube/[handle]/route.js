@@ -20,27 +20,31 @@ const FALLBACK_CHANNELS = {
     id: "shalimarmehra",
     title: "Shalimar Mehra",
     description:
-      "Vlogs, life stories, workspace tours, and personal perspectives. A genuine look at the person behind the code.",
+      "Starting from scratch — travel reels, visual stories, and behind-the-lens edits uploading soon.",
     customUrl: "@shalimarmehra",
-    publishedAt: "2021-01-01T00:00:00Z",
+    publishedAt: "2025-01-01T00:00:00Z",
     thumbnailUrl: "",
-    subscriberCount: "3200",
-    viewCount: "25000",
-    videoCount: "15",
+    subscriberCount: "0",
+    viewCount: "0",
+    videoCount: "0",
     isFallback: true,
   },
 };
 
 export async function GET(request, { params }) {
   const { handle } = await params;
+  const forceRefresh =
+    request?.nextUrl?.searchParams?.get("refresh") === "1";
 
   let apiKey, channelId;
 
   if (handle === "devdossier") {
-    apiKey = process.env.DEVDOSSIER_YOUTUBE_API_KEY;
+    apiKey =
+      process.env.DEVDOSSIER_YOUTUBE_API_KEY || process.env.YOUTUBE_API_KEY;
     channelId = process.env.DEVDOSSIER_CHANNEL_ID;
   } else if (handle === "shalimarmehra") {
-    apiKey = process.env.SHALIMARMEHRA_YOUTUBE_API_KEY;
+    apiKey =
+      process.env.SHALIMARMEHRA_YOUTUBE_API_KEY || process.env.YOUTUBE_API_KEY;
     channelId = process.env.SHALIMARMEHRA_CHANNEL_ID;
   } else {
     return NextResponse.json({ error: "Channel not found" }, { status: 404 });
@@ -48,17 +52,21 @@ export async function GET(request, { params }) {
 
   const fallback = FALLBACK_CHANNELS[handle];
 
-  if (!apiKey || !channelId) {
+  if (!apiKey) {
     return NextResponse.json(fallback, { status: 200 });
   }
 
   try {
+    const queryParam = channelId
+      ? `id=${encodeURIComponent(channelId)}`
+      : `forHandle=${encodeURIComponent(handle)}`;
+    const fetchOptions = forceRefresh
+      ? { cache: "no-store", signal: AbortSignal.timeout(5000) }
+      : { next: { revalidate: 300 }, signal: AbortSignal.timeout(5000) };
+
     const response = await fetch(
-      `https://youtube.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${channelId}&key=${apiKey}`,
-      {
-        next: { revalidate: 3600 },
-        signal: AbortSignal.timeout(5000),
-      },
+      `https://youtube.googleapis.com/youtube/v3/channels?part=snippet,statistics&${queryParam}&key=${apiKey}`,
+      fetchOptions,
     );
 
     if (!response.ok) {

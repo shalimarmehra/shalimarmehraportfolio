@@ -6,73 +6,73 @@ const DESTINATIONS = [
   {
     id: "delhi",
     name: "New Delhi",
-    region: "Home Base · North India",
+    region: "Origin · North India",
     lat: 28.6139,
     lng: 77.209,
     elevation: "216 m",
-    tag: "HQ & Studio",
+    tag: "Active Basecamp",
     notes:
-      "Where engineering meets storytelling — late-night builds, street-food walks, and urban architectural photography.",
+      "Starting point of the journey — capturing urban walks, late-night edits, and building my creative workflow from scratch.",
     color: "#F59E0B",
   },
   {
     id: "ladakh",
     name: "Ladakh & Nubra",
-    region: "Trans-Himalaya · 3,500m+",
+    region: "Wishlist · Trans-Himalaya",
     lat: 34.1526,
     lng: 77.5771,
     elevation: "3,524 m",
-    tag: "High-Altitude",
+    tag: "Dream Route",
     notes:
-      "Winding mountain passes, crystal-clear night skies, and cinematic wide-angle frames above the clouds.",
+      "High on the exploration wishlist — winding mountain passes, clear night skies, and wide-angle reels waiting to be filmed.",
     color: "#10B981",
   },
   {
     id: "rishikesh",
     name: "Rishikesh & Garhwal",
-    region: "Himalayan Foothills",
+    region: "Wishlist · Himalayan Foothills",
     lat: 30.0869,
     lng: 78.2676,
     elevation: "372 m",
-    tag: "Trail & River",
+    tag: "Next Stop",
     notes:
-      "Suspension bridges, riverside mornings, misty ridge hikes, and quiet analog reflection away from screens.",
+      "An accessible first getaway target from Delhi — riverside mornings, ridge walks, and beginner field reel shoots.",
     color: "#38BDF8",
   },
   {
     id: "jaipur",
     name: "Jaipur",
-    region: "Rajasthan · Heritage Trail",
+    region: "Wishlist · Rajasthan Trail",
     lat: 26.9124,
     lng: 75.7873,
     elevation: "431 m",
-    tag: "Architecture",
+    tag: "Planned Trip",
     notes:
-      "Terracotta geometry, sandstone forts at golden hour, and rich color palettes that inspire UI craft.",
+      "Golden-hour sandstone geometry, heritage streets, and vibrant color palettes queued up for early visual storytelling.",
     color: "#FB7185",
   },
   {
     id: "goa",
     name: "Goa Coastline",
-    region: "Arabian Sea · West Coast",
+    region: "Wishlist · West Coast",
     lat: 15.2993,
     lng: 74.124,
     elevation: "12 m",
-    tag: "Coastal Horizon",
+    tag: "Coastal Target",
     notes:
-      "Ocean horizons, coastal highways, slow sunsets, and travel vlog color-grading inspiration.",
+      "Coastal horizons, slow sunset edits, and relaxed travel vlog storytelling on the bucket list.",
     color: "#34D399",
   },
   {
     id: "spiti",
     name: "Spiti & Himachal",
-    region: "Alpine Valley · North",
+    region: "Wishlist · Alpine Valley",
     lat: 32.2461,
     lng: 78.0349,
     elevation: "4,270 m",
-    tag: "Expedition",
+    tag: "Future Expedition",
     notes:
-      "Rugged back-country terrain, high-altitude monasteries, and unforgettable overland journeys.",
+      "Long-term overland milestone — high-altitude valleys and dramatic landscapes to document as the channel grows.",
     color: "#A78BFA",
   },
 ];
@@ -434,13 +434,13 @@ const TravelAtlas3D = () => {
         <div className="lg:col-span-6 space-y-4 text-left">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-amber-400 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full mb-2.5">
-              <FaMapMarkerAlt /> Field Log · Waypoints
+              <FaMapMarkerAlt /> Trail Log · Wishlist
             </span>
             <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight">
-              Destinations &amp; Trail Notes
+              Basecamp &amp; Route Wishlist
             </h3>
             <p className="text-stone-400 text-xs sm:text-sm mt-1 font-sans">
-              Select a pin to lock coordinates on the 3D globe and view expedition notes.
+              Starting from New Delhi with upcoming trails queued up—tap any waypoint to rotate the 3D globe.
             </p>
           </div>
 

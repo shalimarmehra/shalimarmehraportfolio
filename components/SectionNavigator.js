@@ -32,7 +32,7 @@ const SectionNavigator = () => {
     }
 
     const handleViewChange = (e) => {
-      const nextView = e.detail && e.detail.view ? e.detail.view : e.detail;
+      const nextView = e.detail?.viewState ?? e.detail?.view ?? e.detail;
       if (nextView === "passion" || nextView === "profession") {
         setViewState(nextView);
       }
@@ -92,7 +92,7 @@ const SectionNavigator = () => {
 
   return (
     <div
-      className={`fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3 transition-all duration-500 ${
+      className={`fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3 transition-all duration-150 ${
         visible
           ? "opacity-100 translate-x-0"
           : "opacity-0 translate-x-8 pointer-events-none"

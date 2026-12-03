@@ -6,6 +6,7 @@ import React, {
   useMemo,
   useCallback,
 } from "react";
+import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import {
   FaSearch,
@@ -85,9 +86,10 @@ export default function CommandPalette() {
     syncViewState();
 
     const handleViewChange = (e) => {
-      const next = e.detail?.viewState;
+      const next = e.detail?.viewState ?? e.detail?.view ?? e.detail;
       if (next === "profession" || next === "passion") {
         setViewState(next);
+        document.documentElement.dataset.persona = next;
         setActiveCategory("All");
         setSelectedIndex(0);
       }
@@ -111,11 +113,12 @@ export default function CommandPalette() {
       const needsViewSwitch = requiredView && requiredView !== currentView;
 
       if (needsViewSwitch && typeof window !== "undefined") {
+        document.documentElement.dataset.persona = requiredView;
         localStorage.setItem("portfolioViewState", requiredView);
         setViewState(requiredView);
         window.dispatchEvent(
           new CustomEvent("portfolio-view-change", {
-            detail: { viewState: requiredView },
+            detail: requiredView,
           })
         );
       }
@@ -166,11 +169,12 @@ export default function CommandPalette() {
         ? localStorage.getItem("portfolioViewState") || "profession"
         : "profession";
     const nextView = currentView === "profession" ? "passion" : "profession";
+    document.documentElement.dataset.persona = nextView;
     localStorage.setItem("portfolioViewState", nextView);
     setViewState(nextView);
     window.dispatchEvent(
       new CustomEvent("portfolio-view-change", {
-        detail: { viewState: nextView },
+        detail: nextView,
       })
     );
     setIsOpen(false);
@@ -182,7 +186,7 @@ export default function CommandPalette() {
   }, [pathname, router]);
 
   const handleCopyEmail = useCallback(() => {
-    navigator.clipboard.writeText("contacts@shalimarmehra.com");
+    navigator.clipboard.writeText("shalimarmehra@outlook.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   }, []);
@@ -627,10 +631,10 @@ export default function CommandPalette() {
         id: "media-landscapes",
         mode: "passion",
         category: "Media",
-        badge: "4 Series",
-        title: "Scenic Landscape Gallery & EXIF Archive",
-        subtitle: "Himalayan Ridge, Arabian Coast, Garhwal Valley & Alpine Trail",
-        keywords: ["photos", "gallery", "mountain", "coast", "valley", "forest", "exif"],
+        badge: "6 Frames",
+        title: "Field Journal · Floating Travel Photography",
+        subtitle: "Himalayan Ridge, Arabian Coast, Garhwal Valley, Alpine Trail & passes",
+        keywords: ["photos", "gallery", "mountain", "coast", "valley", "forest", "exif", "field journal"],
         icon: <FaCamera className="text-emerald-400" />,
         action: () =>
           navigateToSection("creative-hobbies", { requiredView: "passion" }),
@@ -676,7 +680,7 @@ export default function CommandPalette() {
         category: "Actions",
         badge: copied ? "Copied" : "Copy",
         title: copied ? "Email Copied to Clipboard!" : "Copy Direct Email Address",
-        subtitle: "contacts@shalimarmehra.com",
+        subtitle: "shalimarmehra@outlook.com",
         keywords: ["email", "mail", "copy", "clipboard", "address"],
         icon: copied ? (
           <FaCheck className="text-emerald-500" />
@@ -709,7 +713,11 @@ export default function CommandPalette() {
         keywords: ["cv", "resume", "pdf", "download"],
         icon: <FaFileDownload className="text-crimson" />,
         action: () => {
-          window.open("/resume.pdf", "_blank", "noopener,noreferrer");
+          window.open(
+            "/resume-protected.pdf",
+            "_blank",
+            "noopener,noreferrer"
+          );
           setIsOpen(false);
         },
       },
@@ -794,6 +802,7 @@ export default function CommandPalette() {
     const crossMode = [];
 
     for (const item of commandItems) {
+      if (isPassion && item.id === "act-resume") continue;
       const catOk =
         activeCategory === "All" || item.category === activeCategory;
       if (!catOk || !matchesQuery(item)) continue;
@@ -941,12 +950,19 @@ export default function CommandPalette() {
             }`}
           />
           <span
-            className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider shrink-0 border ${
+            className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider shrink-0 border ${
               isPassion
                 ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
                 : "bg-crimson/10 text-crimson border-crimson/20"
             }`}
           >
+            <Image
+              src={isPassion ? "/logo-light.png" : "/logo-dark.png"}
+              alt="SM"
+              width={18}
+              height={10}
+              className="w-4 h-auto object-contain"
+            />
             {isPassion ? "Passion" : "Profession"}
           </span>
           <button

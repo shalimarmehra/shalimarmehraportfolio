@@ -314,14 +314,14 @@ const TerminalConsole = () => {
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-40 bg-ink/20 backdrop-blur-xs transition-opacity duration-300"
+          className="fixed inset-0 z-[9990] bg-ink/20 backdrop-blur-xs transition-opacity duration-300"
         />
       )}
 
       {/* Slide-out Drawer Panel */}
       <div
         ref={drawerRef}
-        className={`fixed top-0 right-0 h-screen w-full sm:w-[480px] bg-black/95 text-emerald-400 z-50 shadow-2xl flex flex-col font-mono transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-screen w-full sm:w-[480px] bg-black/95 text-emerald-400 z-[9995] shadow-2xl flex flex-col font-mono transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
         }`}
       >

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   FaGithub,
@@ -9,6 +10,7 @@ import {
   FaGlobe,
   FaYoutube,
   FaCompass,
+  FaWhatsapp,
 } from "react-icons/fa";
 import {
   IoLogoLinkedin,
@@ -18,7 +20,8 @@ import {
 } from "react-icons/io";
 import { FaSquareInstagram } from "react-icons/fa6";
 
-const Footer = ({ viewState = "profession" }) => {
+const Footer = ({ viewState: propViewState }) => {
+  const [internalViewState, setInternalViewState] = useState("profession");
   const [currentYear, setCurrentYear] = useState(2026);
   const [greeting, setGreeting] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
@@ -26,7 +29,25 @@ const Footer = ({ viewState = "profession" }) => {
   const pathname = usePathname();
   const router = useRouter();
 
+  const viewState = propViewState ?? internalViewState;
   const isPassion = viewState === "passion";
+
+  useEffect(() => {
+    if (propViewState) return;
+    const saved = localStorage.getItem("portfolioViewState");
+    if (saved === "passion" || saved === "profession") {
+      setInternalViewState(saved);
+    }
+    const handleViewChange = (e) => {
+      const nextView = e.detail?.viewState ?? e.detail?.view ?? e.detail;
+      if (nextView === "passion" || nextView === "profession") {
+        setInternalViewState(nextView);
+      }
+    };
+    window.addEventListener("portfolio-view-change", handleViewChange);
+    return () =>
+      window.removeEventListener("portfolio-view-change", handleViewChange);
+  }, [propViewState]);
 
   useEffect(() => {
     const now = new Date();
@@ -66,7 +87,7 @@ const Footer = ({ viewState = "profession" }) => {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard?.writeText("contact@shalimarmehra.com");
+      await navigator.clipboard?.writeText("shalimarmehra@outlook.com");
       setEmailCopied(true);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => setEmailCopied(false), 2000);
@@ -133,7 +154,7 @@ const Footer = ({ viewState = "profession" }) => {
 
   return (
     <footer
-      className={`text-white relative overflow-hidden transition-colors duration-700 ${
+      className={`text-white relative overflow-hidden transition-colors duration-150 ease-out ${
         isPassion ? "bg-[#040A08]" : "bg-[#111114]"
       }`}
     >
@@ -175,14 +196,14 @@ const Footer = ({ viewState = "profession" }) => {
           {/* Col 1+2 — Brand block */}
           <div className="lg:col-span-2 space-y-6">
             <div className="flex items-center gap-3">
-              <div
-                className={`w-11 h-11 flex items-center justify-center rounded-xl font-serif font-bold text-lg shadow-lg ${
-                  isPassion
-                    ? "bg-gradient-to-br from-amber-500 to-emerald-500 text-[#040A08] shadow-amber-500/20"
-                    : "bg-crimson text-white shadow-crimson/20"
-                }`}
-              >
-                {isPassion ? <FaCompass /> : "SM."}
+              <div className="shrink-0 flex items-center justify-center">
+                <Image
+                  src="/logo-light.png"
+                  alt="SM Monogram"
+                  width={48}
+                  height={26}
+                  className="w-10 sm:w-12 h-auto object-contain"
+                />
               </div>
               <div>
                 <p className="font-serif font-bold text-lg text-white leading-none">
@@ -228,7 +249,7 @@ const Footer = ({ viewState = "profession" }) => {
                 }
               >
                 {isPassion
-                  ? "45+ Cities Explored · Always Curious"
+                  ? "Day 1 · Starting Fresh from New Delhi"
                   : "Available for Projects"}
               </span>
             </div>
@@ -310,18 +331,18 @@ const Footer = ({ viewState = "profession" }) => {
                     <span className="text-sm text-white/55 group-hover:text-white transition-colors break-all">
                       {emailCopied
                         ? "Copied to clipboard!"
-                        : "contact@shalimarmehra.com"}
+                        : "shalimarmehra@outlook.com"}
                     </span>
                   </button>
                   <a
-                    href="tel:+919560362339"
+                    href="https://wa.me/919560362339"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-start gap-2.5 group"
                   >
-                    <span className="text-crimson mt-0.5 shrink-0 text-sm">
-                      📞
-                    </span>
+                    <FaWhatsapp className="text-emerald-400 mt-0.5 shrink-0 text-base" />
                     <span className="text-sm text-white/55 group-hover:text-white transition-colors">
-                      +91 95603 62339
+                      +91 95603 62339 (WhatsApp Only)
                     </span>
                   </a>
                   <div className="pt-2">
@@ -343,8 +364,8 @@ const Footer = ({ viewState = "profession" }) => {
                 </p>
                 <div className="space-y-3.5">
                   <p className="text-sm text-white/55 leading-relaxed">
-                    Up for a road trip, creative video shoot, tabletop campaign,
-                    or media production? Drop a signal.
+                    Up for a road trip, travel film, photo expedition, or
+                    outdoor creative story? Drop a signal.
                   </p>
                   <button
                     onClick={copyEmail}
@@ -352,16 +373,25 @@ const Footer = ({ viewState = "profession" }) => {
                     className="flex items-center gap-2 text-amber-400 hover:text-white text-sm font-medium transition-colors"
                   >
                     {emailCopied ? (
-                      <IoMdCheckmark className="text-emerald-400" />
+                      <IoMdCheckmark className="text-emerald-400 shrink-0" />
                     ) : (
-                      <IoMdMail />
+                      <IoMdMail className="shrink-0" />
                     )}
-                    <span>
+                    <span className="break-all">
                       {emailCopied
                         ? "Copied to clipboard!"
-                        : "contact@shalimarmehra.com"}
+                        : "shalimarmehra@outlook.com"}
                     </span>
                   </button>
+                  <a
+                    href="https://wa.me/919560362339"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-emerald-300/85 hover:text-white text-sm font-medium transition-colors"
+                  >
+                    <FaWhatsapp className="text-emerald-400 shrink-0 text-base" />
+                    <span>+91 95603 62339 (WhatsApp Only)</span>
+                  </a>
                   <div className="pt-1">
                     <a
                       href="https://youtube.com/@shalimarmehra"

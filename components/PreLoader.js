@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 
 const GREETINGS = [
@@ -241,10 +242,16 @@ const PreLoader = ({ onComplete }) => {
           {/* Subtle Inner Glow Line */}
           <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-          {/* Top Label */}
-          <div className="preloader-content-elem flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-mono text-white/40">
-            <span className="w-1.5 h-1.5 rounded-full bg-crimson" />
-            <span>EXPRESSION</span>
+          {/* Top Brand Monogram */}
+          <div className="preloader-content-elem flex items-center gap-2.5">
+            <Image
+              src="/logo-light.png"
+              alt="Shalimar Mehra Logo"
+              width={56}
+              height={30}
+              priority
+              className="w-11 sm:w-14 h-auto object-contain opacity-90"
+            />
           </div>
 
           {/* Main Greeting Typography */}

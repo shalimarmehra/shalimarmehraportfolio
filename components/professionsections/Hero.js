@@ -116,62 +116,38 @@ const Hero = () => {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out", clearProps: "transform" },
+      });
 
-      tl.fromTo(
-        ".hero-badge",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8 },
-      )
+      tl.fromTo(".hero-badge", { y: 8 }, { y: 0, duration: 0.3 })
         .fromTo(
           ".char-reveal",
-          { opacity: 0, y: 40, rotateX: -90 },
-          {
-            opacity: 1,
-            y: 0,
-            rotateX: 0,
-            duration: 1,
-            stagger: 0.02,
-            ease: "back.out(1.7)",
-          },
-          "-=0.4",
+          { y: 12 },
+          { y: 0, duration: 0.35, stagger: 0.006 },
+          "-=0.22",
         )
-        .fromTo(
-          ".hero-desc",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 1 },
-          "-=0.6",
-        )
+        .fromTo(".hero-desc", { y: 8 }, { y: 0, duration: 0.3 }, "-=0.25")
         .fromTo(
           ".hero-cta",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 },
-          "-=0.8",
+          { y: 8 },
+          { y: 0, duration: 0.3, stagger: 0.05 },
+          "-=0.25",
         )
         .fromTo(
           ".hero-stage-3d",
-          { opacity: 0, y: 30, scale: 0.94 },
-          { opacity: 1, y: 0, scale: 1, duration: 1 },
-          "-=0.9",
+          { y: 12, scale: 0.985 },
+          { y: 0, scale: 1, duration: 0.35 },
+          "-=0.28",
         )
         .fromTo(
           ".hero-stat",
-          { opacity: 0, y: 25 },
-          { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 },
-          "-=0.8",
+          { y: 10 },
+          { y: 0, duration: 0.3, stagger: 0.04 },
+          "-=0.25",
         )
-        .fromTo(
-          ".hero-socials",
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.8 },
-          "-=0.6",
-        )
-        .fromTo(
-          ".bg-marquee",
-          { opacity: 0 },
-          { opacity: 0.03, duration: 2 },
-          "-=1",
-        );
+        .fromTo(".hero-socials", { y: 8 }, { y: 0, duration: 0.25 }, "-=0.2")
+        .set(".bg-marquee", { opacity: 0.03 }, 0);
     }, heroRef);
 
     return () => ctx.revert();
@@ -434,12 +410,12 @@ const Hero = () => {
           </div>
 
           {/* RIGHT COLUMN: Interactive 3D Developer Monolith */}
-          <div className="lg:col-span-5 hero-stage-3d flex justify-center items-center">
+          <div className="lg:col-span-5 hero-stage-3d flex justify-center items-center w-full">
             <div
               ref={stageRef}
               onMouseMove={handleStageMouseMove}
               onMouseLeave={handleStageMouseLeave}
-              className="relative w-full max-w-[290px] xs:max-w-[330px] sm:max-w-[360px] lg:max-w-[390px] perspective-1200 py-3"
+              className="relative w-full max-w-[260px] xs:max-w-[300px] sm:max-w-[340px] lg:max-w-[375px] mx-auto perspective-1200 py-2 sm:py-3"
             >
               <div
                 className="relative preserve-3d transition-transform duration-300 ease-out"
@@ -450,61 +426,88 @@ const Hero = () => {
                 {/* Back 3D Depth Plate */}
                 <div
                   aria-hidden="true"
-                  className="absolute -inset-3 rounded-3xl bg-crimson/10 border border-crimson/20 -rotate-3 translate-z-[-20px] pointer-events-none"
+                  className="absolute -inset-2 sm:-inset-3 rounded-2xl sm:rounded-3xl bg-crimson/10 border border-crimson/20 -rotate-2 sm:-rotate-3 translate-z-[-20px] pointer-events-none"
                 />
 
                 {/* Core Portrait & Studio Telemetry Card */}
-                <div className="relative rounded-3xl bg-white border border-warm-gray-200 p-3 shadow-[0_28px_70px_rgba(26,26,26,0.14)] overflow-hidden">
-                  <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-warm-gray-100">
+                <div className="relative rounded-2xl sm:rounded-3xl bg-white border border-warm-gray-200 p-2 sm:p-3 shadow-[0_24px_60px_rgba(26,26,26,0.13)] overflow-hidden">
+                  <div className="relative aspect-square xs:aspect-[4/5] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-warm-gray-100">
                     <Image
                       src="/hero-img.jpeg"
                       fill
                       priority
-                      sizes="(max-width: 1024px) 380px, 400px"
+                      sizes="(max-width: 640px) 300px, (max-width: 1024px) 340px, 380px"
                       alt="Shalimar Mehra — Full-Stack Developer"
                       className="object-cover"
                       data-cursor-text="HI"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
+
+                    {/* Top-Left Brand Crest (transparent logo) */}
+                    <div className="absolute top-3.5 left-3.5 pointer-events-none">
+                      <Image
+                        src="/logo-light.png"
+                        alt="SM"
+                        width={36}
+                        height={19}
+                        className="w-8 h-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]"
+                      />
+                    </div>
 
                     {/* Bottom Nameplate inside Card */}
-                    <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-crimson-light font-bold mb-1">
-                        ARCHITECT // ENGINEER
+                    <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-white">
+                      <p className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-crimson-light font-bold mb-0.5 sm:mb-1">
+                        FULL-STACK DEVELOPER
                       </p>
-                      <p className="font-serif text-xl font-bold leading-tight">
+                      <p className="font-serif text-lg sm:text-xl font-bold leading-tight">
                         Shalimar Mehra
                       </p>
-                      <p className="text-[11px] text-white/75 font-mono mt-1">
+                      <p className="text-[10px] sm:text-[11px] text-white/80 font-mono mt-0.5 sm:mt-1 truncate">
                         Next.js 15 · React 19 · AI/ML Systems
                       </p>
                     </div>
                   </div>
+
+                  {/* Compact Mobile Studio Strip (shown below portrait only on < sm) */}
+                  <div className="sm:hidden grid grid-cols-2 gap-1.5 pt-2">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-warm-gray-50 border border-warm-gray-200/80">
+                      <HiLightningBolt className="text-crimson text-xs shrink-0" />
+                      <span className="text-[10px] font-bold text-ink truncate">
+                        99/100 Vitals
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ink text-white">
+                      <FaLaptopCode className="text-crimson-light text-[10px] shrink-0" />
+                      <span className="text-[10px] font-bold truncate">
+                        Dev Dossier
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Floating 3D HUD Pill — Top Right */}
-                <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-warm-gray-200 shadow-xl absolute -top-3 -right-4 translate-z-[40px] pointer-events-none">
-                  <HiLightningBolt className="text-crimson text-sm" />
+                {/* Floating 3D HUD Pill — Top Right (Tablet/Desktop) */}
+                <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 lg:px-3.5 lg:py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-warm-gray-200 shadow-xl absolute -top-3 -right-2 lg:-right-3 translate-z-[40px] pointer-events-none">
+                  <HiLightningBolt className="text-crimson text-xs lg:text-sm" />
                   <div className="text-left">
-                    <p className="text-[9px] font-mono uppercase tracking-wider text-gray-400 leading-none">
+                    <p className="text-[8.5px] lg:text-[9px] font-mono uppercase tracking-wider text-gray-400 leading-none">
                       Performance
                     </p>
-                    <p className="text-xs font-bold text-ink leading-tight mt-0.5">
+                    <p className="text-[11px] lg:text-xs font-bold text-ink leading-tight mt-0.5">
                       99/100 Core Vitals
                     </p>
                   </div>
                 </div>
 
-                {/* Floating 3D HUD Card — Bottom Left */}
-                <div className="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-ink text-white border border-white/10 shadow-2xl absolute -bottom-4 -left-5 translate-z-[50px] pointer-events-none">
-                  <div className="w-7 h-7 rounded-lg bg-crimson/20 text-crimson-light flex items-center justify-center">
-                    <FaLaptopCode className="text-xs" />
+                {/* Floating 3D HUD Card — Bottom Left (Tablet/Desktop) */}
+                <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-ink text-white border border-white/10 shadow-2xl absolute -bottom-3 -left-2 lg:-left-4 translate-z-[50px] pointer-events-none">
+                  <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-lg bg-crimson/20 text-crimson-light flex items-center justify-center shrink-0">
+                    <FaLaptopCode className="text-[11px] lg:text-xs" />
                   </div>
                   <div>
-                    <p className="text-[9px] font-mono uppercase tracking-wider text-white/50 leading-none">
-                      Studio Lead
+                    <p className="text-[8.5px] lg:text-[9px] font-mono uppercase tracking-wider text-white/50 leading-none">
+                      Founder &amp; Dev
                     </p>
-                    <p className="text-xs font-bold text-white leading-tight mt-0.5">
+                    <p className="text-[11px] lg:text-xs font-bold text-white leading-tight mt-0.5">
                       Dev Dossier · New Delhi
                     </p>
                   </div>
@@ -515,17 +518,17 @@ const Hero = () => {
         </div>
 
         {/* ─── Bottom 3D Stats Row ─── */}
-        <div className="mt-10 sm:mt-14 grid grid-cols-3 gap-2.5 sm:gap-5 relative z-10">
+        <div className="mt-8 sm:mt-12 grid grid-cols-3 gap-2 sm:gap-5 relative z-10">
           <Card3D
             intensity={7}
             glareColor="rgba(var(--accent-primary-rgb), 0.08)"
             className="hero-stat rounded-2xl h-full"
           >
-            <div className="h-full border border-warm-gray-200 hover:border-crimson p-3.5 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
-              <p className="font-serif text-xl xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
+            <div className="h-full border border-warm-gray-200 hover:border-crimson p-2.5 xs:p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
+              <p className="font-serif text-lg xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
                 <HeroAnimatedCount value="3" suffix="+" />
               </p>
-              <p className="text-[9px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
+              <p className="text-[8.5px] xs:text-[9.5px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
                 Years Exp
               </p>
             </div>
@@ -535,11 +538,11 @@ const Hero = () => {
             glareColor="rgba(var(--accent-primary-rgb), 0.08)"
             className="hero-stat rounded-2xl h-full"
           >
-            <div className="h-full border border-warm-gray-200 hover:border-crimson p-3.5 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
-              <p className="font-serif text-xl xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
+            <div className="h-full border border-warm-gray-200 hover:border-crimson p-2.5 xs:p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
+              <p className="font-serif text-lg xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
                 <HeroAnimatedCount value="10" suffix="+" />
               </p>
-              <p className="text-[9px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
+              <p className="text-[8.5px] xs:text-[9.5px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
                 Deliveries
               </p>
             </div>
@@ -549,11 +552,11 @@ const Hero = () => {
             glareColor="rgba(var(--accent-primary-rgb), 0.08)"
             className="hero-stat rounded-2xl h-full"
           >
-            <div className="h-full border border-warm-gray-200 hover:border-crimson p-3.5 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
-              <p className="font-serif text-xl xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
+            <div className="h-full border border-warm-gray-200 hover:border-crimson p-2.5 xs:p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-white/80 backdrop-blur-md transition-colors duration-300 text-center shadow-sm hover:shadow-lg group">
+              <p className="font-serif text-lg xs:text-2xl sm:text-4xl font-bold text-crimson mb-0.5 sm:mb-1 group-hover:scale-110 transition-transform">
                 <HeroAnimatedCount value="18" suffix="+" />
               </p>
-              <p className="text-[9px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
+              <p className="text-[8.5px] xs:text-[9.5px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-gray-500 font-medium">
                 Tech Stack
               </p>
             </div>

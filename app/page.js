@@ -1,24 +1,68 @@
 "use client";
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { flushSync } from "react-dom";
 import PreLoader from "@/components/PreLoader";
 import PassionAndProfessionToggle from "@/components/PassionAndProfessionToggle";
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [viewState, setViewState] = useState("profession");
+  const viewStateRef = useRef("profession");
+  const activeVtRef = useRef(null);
 
   const handlePreloaderComplete = useCallback(() => {
     setIsLoading(false);
   }, []);
 
-  // Keep footer & watermark parallax in sync with the passion/profession toggle,
-  // and skip preloader when arriving via a direct section hash (e.g. from /contact).
+  const switchView = useCallback((nextView) => {
+    if (
+      (nextView !== "passion" && nextView !== "profession") ||
+      nextView === viewStateRef.current
+    ) {
+      return;
+    }
+
+    const commitUpdate = () => {
+      viewStateRef.current = nextView;
+      document.documentElement.dataset.persona = nextView;
+      localStorage.setItem("portfolioViewState", nextView);
+      setViewState(nextView);
+      window.dispatchEvent(
+        new CustomEvent("portfolio-view-change", { detail: nextView }),
+      );
+    };
+
+    if (
+      typeof document !== "undefined" &&
+      typeof document.startViewTransition === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.documentElement.classList.add("persona-switching");
+      const vt = document.startViewTransition(() => {
+        flushSync(commitUpdate);
+      });
+      activeVtRef.current = vt;
+      vt.finished
+        .catch(() => {})
+        .finally(() => {
+          if (activeVtRef.current === vt) {
+            document.documentElement.classList.remove("persona-switching");
+          }
+        });
+    } else {
+      commitUpdate();
+    }
+  }, []);
+
+  // Keep navbar, toggle, body & footer synchronized via single atomic state
   useEffect(() => {
     const saved = localStorage.getItem("portfolioViewState");
     if (saved === "passion" || saved === "profession") {
+      viewStateRef.current = saved;
       setViewState(saved);
+      document.documentElement.dataset.persona = saved;
     }
 
     if (window.location.hash) {
@@ -26,15 +70,18 @@ export default function Home() {
     }
 
     const handleViewChange = (e) => {
-      const nextView = e.detail && e.detail.view ? e.detail.view : e.detail;
-      if (nextView === "passion" || nextView === "profession") {
-        setViewState(nextView);
+      const nextView = e.detail?.viewState ?? e.detail?.view ?? e.detail;
+      if (
+        (nextView === "passion" || nextView === "profession") &&
+        nextView !== viewStateRef.current
+      ) {
+        switchView(nextView);
       }
     };
     window.addEventListener("portfolio-view-change", handleViewChange);
     return () =>
       window.removeEventListener("portfolio-view-change", handleViewChange);
-  }, []);
+  }, [switchView]);
 
   // Scroll to hash target once main content is mounted
   useEffect(() => {
@@ -114,7 +161,7 @@ export default function Home() {
 
   return (
     <div
-      className={`z-0 min-h-screen transition-colors duration-700 ${
+      className={`z-0 min-h-screen transition-colors duration-150 ease-out ${
         viewState === "passion"
           ? "bg-[#080F0D] text-stone-100"
           : "bg-cream text-ink"
@@ -124,9 +171,12 @@ export default function Home() {
         <PreLoader onComplete={handlePreloaderComplete} />
       ) : (
         <>
-          <NavBar />
-          <div className="pt-[72px] sm:pt-[76px]">
-            <PassionAndProfessionToggle />
+          <NavBar viewState={viewState} onSwitchView={switchView} />
+          <div className="pt-[60px] sm:pt-[68px]">
+            <PassionAndProfessionToggle
+              viewState={viewState}
+              onSwitchView={switchView}
+            />
             <Footer viewState={viewState} />
           </div>
         </>

@@ -56,6 +56,19 @@ export const metadata = {
       "Building premium digital experiences at the intersection of design and engineering.",
     images: ["/hero-img.jpeg"],
   },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   robots: {
     index: true,
     follow: true,
@@ -113,6 +126,9 @@ export default function RootLayout({ children }) {
                     styleEl.innerHTML = '::selection { background-color: rgba(' + theme.primaryRgb + ', 0.15) !important; }';
                     document.head.appendChild(styleEl);
                   }
+                  if (localStorage.getItem('portfolioViewState') === 'passion') {
+                    document.documentElement.dataset.persona = 'passion';
+                  }
                 } catch (e) {}
               })();
             `,
@@ -120,7 +136,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-cream relative theme-transition`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[var(--background)] relative theme-transition`}
       >
         <div
           className="fixed inset-0 z-[-1] pointer-events-none opacity-[0.05]"

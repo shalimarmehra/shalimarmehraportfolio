@@ -195,23 +195,25 @@ const About = () => {
                   <div className="flex flex-col xs:flex-row xs:justify-between xs:items-center border-b border-warm-gray-100 pb-1 gap-0.5 xs:gap-2">
                     <span className="font-semibold text-gray-400">Email:</span>
                     <a
-                      href="mailto:contact@shalimarmehra.com"
+                      href="mailto:shalimarmehra@outlook.com"
                       className="text-crimson font-medium hover:underline transition-colors break-all text-left"
                       data-cursor-text="MAIL"
                     >
-                      contact@shalimarmehra.com
+                      shalimarmehra@outlook.com
                     </a>
                   </div>
                   <div className="flex flex-col xs:flex-row xs:justify-between xs:items-center pb-1 gap-0.5 xs:gap-2">
                     <span className="font-semibold text-gray-400">
-                      Telephone:
+                      WhatsApp:
                     </span>
                     <a
-                      href="tel:+919560362339"
-                      className="text-ink font-medium hover:underline transition-colors break-all text-left"
-                      data-cursor-text="CALL"
+                      href="https://wa.me/919560362339"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink font-medium hover:text-emerald-600 hover:underline transition-colors break-all text-left"
+                      data-cursor-text="CHAT"
                     >
-                      +91 95603 62339
+                      +91 95603 62339 (Msg Only)
                     </a>
                   </div>
                 </div>
