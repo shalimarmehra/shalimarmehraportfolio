@@ -274,7 +274,7 @@ const Hero = () => {
         {/* Large section number */}
         <div
           aria-hidden="true"
-          className="scroll-watermark absolute -top-5 sm:-top-8 -left-3 sm:-left-7 font-serif font-light text-[72px] xs:text-[90px] sm:text-[124px] md:text-[148px] leading-none text-warm-gray-300/55 pointer-events-none select-none z-0"
+          className="scroll-watermark absolute -top-7 sm:-top-10 -left-3 sm:-left-7 font-serif font-light text-[68px] xs:text-[84px] sm:text-[116px] md:text-[138px] leading-none text-warm-gray-300/45 pointer-events-none select-none z-0"
           data-speed="-0.15"
         >
           01
@@ -296,14 +296,18 @@ const Hero = () => {
             </div>
 
             {/* Animated Role Ticker */}
-            <div className="hero-badge flex items-center gap-2.5 mb-3 sm:mb-4">
-              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <div className="hero-badge inline-flex items-center gap-2.5 mb-3 sm:mb-4 px-3 py-1 rounded-full bg-white/75 backdrop-blur-sm border border-warm-gray-200/80 w-fit shadow-2xs">
+              <span className="text-[9.5px] sm:text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-gray-500 leading-none shrink-0">
                 I am a
               </span>
-              <div className="overflow-hidden h-5 sm:h-6 relative">
+              <span
+                aria-hidden="true"
+                className="h-3 w-[1px] bg-warm-gray-300 shrink-0"
+              />
+              <div className="overflow-hidden h-5 flex items-center">
                 <span
                   key={roleIndex}
-                  className="inline-block text-crimson font-bold text-xs sm:text-sm animate-slide-left tracking-wide"
+                  className="inline-flex items-center text-crimson font-bold text-xs sm:text-sm leading-none animate-slide-left tracking-wide whitespace-nowrap"
                 >
                   {ROLES[roleIndex]}
                 </span>
