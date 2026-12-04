@@ -92,8 +92,8 @@ const PreLoader = ({ onComplete }) => {
     // 1. Initial fade-in of card and elements
     tl.fromTo(
       cardRef.current,
-      { opacity: 0, scale: 0.92, y: 30 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "power3.out" },
+      { opacity: 0, scale: 0.94, y: 22 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "power3.out" },
     );
 
     // 2. Animate counter 0 to 100
@@ -101,7 +101,7 @@ const PreLoader = ({ onComplete }) => {
       counterObj,
       {
         value: 100,
-        duration: 3.4,
+        duration: 2.1,
         ease: "power2.inOut",
         onUpdate: () => {
           const val = Math.round(counterObj.value);
@@ -167,10 +167,10 @@ const PreLoader = ({ onComplete }) => {
       // 3. Staggered exit animation for contents
       .to(".preloader-content-elem", {
         opacity: 0,
-        y: -24,
-        scale: 0.96,
-        stagger: 0.05,
-        duration: 0.4,
+        y: -18,
+        scale: 0.97,
+        stagger: 0.03,
+        duration: 0.25,
         ease: "power3.in",
       })
       // 4. Smooth curtain reveal exit upwards
@@ -178,10 +178,10 @@ const PreLoader = ({ onComplete }) => {
         containerRef.current,
         {
           yPercent: -100,
-          duration: 0.75,
+          duration: 0.48,
           ease: "power4.inOut",
         },
-        "-=0.15",
+        "-=0.1",
       );
 
     return () => {

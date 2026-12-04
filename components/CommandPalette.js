@@ -661,6 +661,25 @@ export default function CommandPalette() {
         action: togglePortfolioView,
       },
       {
+        id: "act-center-switcher",
+        mode: "shared",
+        category: "Actions",
+        badge: "Intro",
+        title: "Open Center Mode Switcher",
+        subtitle: "Replay the center Profession vs Passion chooser animation",
+        keywords: ["switcher", "choose", "center", "intro", "mode", "profession", "passion"],
+        icon: <BsStars className="text-amber-400" />,
+        action: () => {
+          setIsOpen(false);
+          sessionStorage.removeItem("portfolioPersonaEntered");
+          if (pathname !== "/") {
+            router.push("/");
+          } else {
+            window.dispatchEvent(new CustomEvent("open-persona-switcher"));
+          }
+        },
+      },
+      {
         id: "act-terminal",
         mode: "shared",
         category: "Actions",
@@ -766,6 +785,7 @@ export default function CommandPalette() {
       navigateToSection,
       togglePortfolioView,
       handleCopyEmail,
+      pathname,
       router,
     ]
   );
